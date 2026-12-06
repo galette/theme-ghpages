@@ -136,7 +136,7 @@ The shared action has four inputs worth knowing, all with usable defaults:
 
 | Input | When it is needed | State of the five |
 |---|---|---|
-| `nightly-tag` | the default `nightly` tag is unusable, typically burnt by a deleted immutable release | not needed: none of them has a `nightly` or `dev` tag |
+| `nightly-tag` | the default `nightly` tag is unusable, typically burnt by a deleted immutable release | not needed: none of them has a `nightly` or `dev` tag. Since then nightlies have moved to [galette/nightly](https://github.com/galette/nightly), and a plugin has no nightly release of its own any more |
 | `nightly-branch` | the plugin's development branch is not `develop`, which `bin/release -n` reads | not needed: all six default to `develop` |
 | `php-version`, `php-extensions` | the plugin has a `composer.json` whose install needs a specific runtime | not needed: none of the five has one — only oauth2 does |
 | `dry-run` | build and upload an artifact, publish nothing | see the next step, the Nightly is a better rehearsal |
@@ -309,10 +309,10 @@ unverified number in front of the reader until then — and getting it from
 `develop`, which is the obvious place to look, names the wrong generation
 (trap 17). It stays available for the plugins still published by hand.
 
-A third one only when step 3 had to override `nightly-tag`: the cartouche builds
-the nightly URL from the `nightly` tag, so a plugin rolling on another tag needs
-`plugin.nightly_url` spelt out or its nightly link points at an asset that does
-not exist. oauth2 is the only one so far.
+No `plugin.nightly_url`: the cartouche builds the nightly URL on galette.eu from
+`archive`, and galette.eu redirects it to [galette/nightly](https://github.com/galette/nightly).
+oauth2 used to spell one out, pointing at its own `dev` release; that release is
+gone, and so must the key be.
 
 And do **not** add a `_layouts/` of your own: a local `_layouts/default.html`
 shadows the theme's, which is the one way to freeze a site on an old layout
@@ -325,13 +325,17 @@ The Sphinx page stays where it is; its content is **carried over**, not moved.
 deleting the page would break the changelog build.
 
 * **Keep the two download links, drop the badges around them.** Two plain
-  bullets, to `releases/latest` and to `releases/tag/nightly`, and nothing else
-  in the list:
+  bullets, to `releases/latest` and to the nightly archive on galette.eu, and
+  nothing else in the list:
 
   ```markdown
   * [Get latest Auto plugin!](https://github.com/galette-plugins/plugin-auto/releases/latest)
-  * [Get Auto plugin nightly build!](https://github.com/galette-plugins/plugin-auto/releases/tag/nightly)
+  * [Get Auto plugin nightly build!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
   ```
+
+  Pages migrated earlier link `releases/tag/nightly`, a release that no longer
+  exists: the theme's badge leads to the galette.eu URL all the same, but the
+  link itself only works with JavaScript until the page is rewritten.
 
   The theme draws them as the badges galette.eu puts in a release post, with the
   version read from `releases/latest`. What the `.rst` badges did wrong was hold

@@ -22,7 +22,11 @@ Both URLs are configurable, and both come out nil when a site declares neither:
 A plugin whose releases are built by GitHub Actions declares no version: the
 number comes from the latest release, and nothing has to be bumped here at each
 release. `version` means "this plugin is still published by hand on galette.eu",
-and takes both URLs back there.
+and takes the stable URL back there.
+
+The nightly URL is on galette.eu whatever the plugin: every nightly is built and
+published by galette/nightly, and galette.eu redirects its -dev archives there.
+It is the one URL that will not move again when the nightlies do.
 
 site.github.latest_release is the /releases/latest endpoint, which skips drafts
 and prereleases — so the rolling `nightly` prerelease never becomes the number
@@ -57,11 +61,7 @@ shown as stable.
 {%- endif -%}
 {%- assign nightly_url = site.plugin.nightly_url -%}
 {%- if nightly_url == nil and site.plugin.archive -%}
-  {%- if site.plugin.version -%}
-    {%- capture nightly_url -%}{{ dl_base }}/{{ site.plugin.archive }}-dev.tar.bz2{%- endcapture -%}
-  {%- elsif site.github.releases_url -%}
-    {%- capture nightly_url -%}{{ site.github.releases_url }}/download/nightly/{{ site.plugin.archive }}-dev.tar.bz2{%- endcapture -%}
-  {%- endif -%}
+  {%- capture nightly_url -%}{{ dl_base }}/{{ site.plugin.archive }}-dev.tar.bz2{%- endcapture -%}
 {%- endif -%}
 {%- comment -%}
 What the stable download declares about Galette: `compver` in the plugin's
