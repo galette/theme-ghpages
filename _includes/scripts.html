@@ -347,10 +347,12 @@
       return probe.href.replace(/\/$/, '');
     }
 
+    /* target is where the badge leads, when the link it replaces must not
+       lead there any more. */
     var badges = {}, count = 0;
-    function offer(href, src, alt) {
+    function offer(href, src, alt, target) {
       if (!href) return;
-      badges[key(href)] = { src: src, alt: alt };
+      badges[key(href)] = { src: src, alt: alt, target: target };
       count++;
     }
 
@@ -370,9 +372,13 @@
           {{ nightly_badge | jsonify }},
           {{ dl_name | append: ' nightly' | jsonify }});
     {%- if site.github.releases_url %}
+    /* What pages were written with while each plugin rolled its own nightly
+       release. Those releases are gone, nightlies are built by galette/nightly:
+       the badge leads to the archive, whatever the translated link still says. */
     offer({{ site.github.releases_url | append: '/tag/nightly' | jsonify }},
           {{ nightly_badge | jsonify }},
-          {{ dl_name | append: ' nightly' | jsonify }});
+          {{ dl_name | append: ' nightly' | jsonify }},
+          {{ nightly_url | jsonify }});
     {%- endif %}
     {%- endif %}
     if (!count) return;
@@ -400,7 +406,7 @@
       figure.setAttribute('aria-label', {{ t_nav_download | default: 'Download' | jsonify }});
       for (var n = 0; n < items.length; n++) {
         var anchor = document.createElement('a');
-        anchor.href = items[n].href;
+        anchor.href = items[n].badge.target || items[n].href;
         var img = document.createElement('img');
         img.src = items[n].badge.src;
         img.alt = items[n].badge.alt;

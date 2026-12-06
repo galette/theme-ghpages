@@ -67,7 +67,7 @@ live — releases on GitHub, nightly builds on galette.eu:
 
 | Key | Required | What it does |
 | --- | --- | --- |
-| `plugin.archive` | no | Archive base name. With `plugin.version` it builds both URLs on galette.eu: `{archive}-{version}.tar.bz2` and `{archive}-dev.tar.bz2`. |
+| `plugin.archive` | no | Archive base name. It builds the nightly URL on galette.eu, `{archive}-dev.tar.bz2`, which redirects to [galette/nightly](https://github.com/galette/nightly); with `plugin.version`, the stable one there too, `{archive}-{version}.tar.bz2`. |
 | `plugin.version` | no | Version shown on the stable button, `latest` when absent |
 | `plugin.min_galette` | no | Fallback for the compatibility pill, shown without a verdict. Only for a plugin whose releases are still published by hand — otherwise the value is read from `_define.php`, see below. |
 | `plugin.release_url` | no | Overrides the derived stable URL; falls back to the repository's `releases/latest` |

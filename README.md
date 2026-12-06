@@ -62,7 +62,7 @@ live — releases on GitHub, nightly builds on galette.eu:
 
 | Key | Required | What it does |
 | --- | --- | --- |
-| `plugin.archive` | no | Archive base name. With `plugin.version` it builds both URLs on galette.eu: `{archive}-{version}.tar.bz2` and `{archive}-dev.tar.bz2`. |
+| `plugin.archive` | no | Archive base name. It builds the nightly URL on galette.eu, `{archive}-dev.tar.bz2`, which redirects to [galette/nightly](https://github.com/galette/nightly); with `plugin.version`, the stable one there too, `{archive}-{version}.tar.bz2`. |
 | `plugin.version` | no | Version shown on the stable button, `latest` when absent |
 | `plugin.min_galette` | no | Fallback for the compatibility pill, shown without a verdict. Only for a plugin whose releases are still published by hand — otherwise the value is read from `_define.php`, see below. |
 | `plugin.release_url` | no | Overrides the derived stable URL; falls back to the repository's `releases/latest` |
@@ -74,7 +74,7 @@ The whole cartouche disappears when a site declares no download at all.
 
 Plugin releases are built by GitHub Actions, so `plugin.version` is the escape
 hatch rather than the normal way: with no version declared, the theme reads
-`releases/latest` and derives both URLs from `archive`, and nothing has to be
+`releases/latest` and derives the stable URL from `archive`, and nothing has to be
 bumped here at each release.
 
 No number belongs in a page: written there it becomes a string a translator has to
@@ -114,7 +114,7 @@ to the nightly:
 
 ```markdown
 * [Get latest Fullcard plugin!](https://github.com/galette-plugins/plugin-fullcard/releases/latest)
-* [Get Fullcard plugin nightly build!](https://github.com/galette-plugins/plugin-fullcard/releases/tag/nightly)
+* [Get Fullcard plugin nightly build!](https://galette.eu/download/plugins/galette-plugin-fullcard-dev.tar.bz2)
 ```
 
 They come out as the badges galette.eu puts in a release post: the version on the
@@ -134,7 +134,9 @@ taken from `t_nav_download` and `t_latest`, which the theme already has.
 
 A list is replaced only when it is *nothing but* download links: every item one
 link, no other words, each pointing at a derived URL (or, for a page written by
-hand, at `releases/latest` and `releases/tag/nightly`). Anything else keeps its
+hand, at `releases/latest`, or at `releases/tag/nightly` as pages were written while
+each plugin had its own nightly release — that badge leads to the galette.eu nightly
+URL instead, the release being gone). Anything else keeps its
 bullets — a paragraph that merely mentions the release is prose, not a button.
 Without JavaScript the two links stay exactly as written and still work, and the
 cartouche in the header offers the download either way.
