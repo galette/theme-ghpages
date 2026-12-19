@@ -322,9 +322,9 @@ doc_layout: true
 ```
 
 Without it nothing changes, and nothing changes in the Markdown either way. The page
-gets a low yellow header, the menu on one side, and on the other its own contents,
-made from the `##` and `###` headings when there are at least two. Both lists fold on
-a narrow screen. The download cartouche and the maintainer are on the home page only;
+gets a low yellow header with the links of the sidebar menu, and beside the text its
+own contents, made from the `##` and `###` headings when there are at least two. They
+fold on a narrow screen. The links to Galette are in the footer. The download cartouche and the maintainer are on the home page only;
 the header links to the release everywhere.
 
 Colours are light or dark, as the visitor prefers. A button changes that, and the

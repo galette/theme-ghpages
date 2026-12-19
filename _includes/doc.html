@@ -1,6 +1,6 @@
 {%- comment -%}
-The body of a page in the reading layout: a low yellow header, the menu on one
-side, the text, and the contents of the page on the other side.
+The body of a page in the reading layout: a low yellow header carrying every link
+of the site, the contents of the page on one side, and the text.
 
 Used on the pages of a site that sets `doc_layout`, presentation pages excepted.
 Like everything here, it asks nothing of the Markdown.
@@ -30,6 +30,12 @@ Expects the same variables as default.html.
             {%- if release_url %}
             <li><a href="{{ release_url }}">{{ t_nav_download }}</a></li>
             {%- endif %}
+            {%- if tracker_url %}
+            <li><a href="{{ tracker_url }}">{{ t_nav_tracker }}</a></li>
+            {%- endif %}
+            {%- if site.github.repository_url %}
+            <li><a href="{{ site.github.repository_url }}">{{ t_nav_source }}</a></li>
+            {%- endif %}
           </ul>
         </nav>
         {% include langselector.html %}
@@ -39,27 +45,8 @@ Expects the same variables as default.html.
     </div>
   </header>
   <div class="cols">
-    <nav class="side menu" aria-label="{{ t_menu }}">
-      <details open>
-        <summary>{{ t_menu }}</summary>
-        <ul>
-          <li><a href="{{ home_url }}"{% if cur_ref == 'home' %} aria-current="page"{% endif %}>{{ t_nav_home }}</a></li>
-          {%- if doc_page %}
-          <li><a href="{{ doc_page.url | relative_url }}"{% if cur_ref == 'doc' %} aria-current="page"{% endif %}>{{ t_nav_doc }}</a></li>
-          {%- endif %}
-          {%- if tracker_url %}
-          <li><a href="{{ tracker_url }}">{{ t_nav_tracker }}</a></li>
-          {%- endif %}
-          {%- if site.github.repository_url %}
-          <li><a href="{{ site.github.repository_url }}">{{ t_nav_source }}</a></li>
-          {%- endif %}
-          <li><a href="{{ site.galette_url | default: 'https://galette.eu' }}">{{ t_galette_website }}</a></li>
-          <li><a href="{{ site.galette_doc_url | default: 'https://doc.galette.eu' }}">{{ t_galette_doc }}</a></li>
-        </ul>
-      </details>
-    </nav>
     {%- if doc_toc != '' %}
-    <nav class="side toc" aria-label="{{ t_toc }}">
+    <nav class="toc" aria-label="{{ t_toc }}">
       <details open>
         <summary>{{ t_toc }}</summary>
         <ul>{{ doc_toc }}</ul>
