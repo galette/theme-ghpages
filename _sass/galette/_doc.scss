@@ -299,19 +299,22 @@ body {
     }
 }
 
-/** Contents of the page, text */
+/** Text, contents of the page. The first column stays free for the menu of a site
+    with several pages, so that the text is at the same place on all of them. */
 .cols {
     display: grid;
-    grid-template-columns: 260px minmax(0, 740px);
+    grid-template-columns: 230px minmax(0, 740px) 230px;
+    justify-content: space-between;
     gap: clamp(28px, 4vw, 64px);
     max-width: calc(1400px + 2 * #{$doc-gutter});
     margin: auto;
     padding: 36px $doc-gutter 72px;
 }
 
+/* Before the text in the page, so that a narrow screen shows it there. */
 .toc {
-    /* The titles line up with the header, not their hover background. */
-    margin-inline-start: -13px;
+    grid-column: 3;
+    grid-row: 1;
     font-size: 15.5px;
     line-height: 1.4;
 
@@ -361,8 +364,8 @@ body {
     }
 
     a[aria-current] {
-        background: $galette-orange;
-        color: $doc-ink;
+        background: var(--box);
+        color: var(--head);
         font-weight: 700;
     }
 
@@ -370,24 +373,14 @@ body {
     summary:focus-visible {
         outline-offset: -3px;
     }
-
-    /* Inside the yellow, as the ink of a dark page would not show on it. */
-    a[aria-current]:focus-visible {
-        outline: 2px solid $doc-ink;
-        outline-offset: -5px;
-    }
 }
 
 /** Text */
 main {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
     overflow-wrap: break-word;
-
-    /* A page without headings has no contents beside it. */
-    &:only-child {
-        grid-column: 1 / -1;
-        max-width: 740px;
-    }
 
     /* Focused by the skip link only. */
     &:focus {
@@ -729,6 +722,20 @@ main {
     }
 }
 
+@media (max-width: 1180px) {
+    .cols {
+        grid-template-columns: minmax(0, 740px) 230px;
+    }
+
+    main {
+        grid-column: 1;
+    }
+
+    .toc {
+        grid-column: 2;
+    }
+}
+
 @media (max-width: 900px) {
     .bar {
         .biscuit img {
@@ -789,7 +796,7 @@ main {
         }
 
         /* Out of sight while reading, so it marks nothing. */
-        a[aria-current]:not(:focus-visible) {
+        a[aria-current] {
             background: none;
             color: var(--soft);
             font-weight: 400;
