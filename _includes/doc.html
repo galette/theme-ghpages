@@ -1,0 +1,83 @@
+{%- comment -%}
+The body of a page in the reading layout: a low yellow header, the menu on one
+side, the text, and the contents of the page on the other side.
+
+Used on the pages of a site that sets `doc_layout`, presentation pages excepted.
+Like everything here, it asks nothing of the Markdown.
+
+The cartouche sits outside #content on purpose: scripts.html turns any list of
+download links found there into badges.
+
+Expects the same variables as default.html.
+{%- endcomment -%}
+{%- include nav-urls.html -%}
+{%- include download-urls.html -%}
+{%- capture doc_html -%}{% include content.html %}{%- endcapture -%}
+{%- capture doc_toc -%}{% include doc-toc.html html=doc_html %}{%- endcapture -%}
+<body class="doc">
+  <a class="skip" href="#page">{{ t_skip }}</a>
+  <header class="bar">
+    <div class="biscuit"><img src="{{ '/assets/images/biscuit.svg' | relative_url }}" alt="" width="440" height="433"></div>
+    <div class="in">
+      <p class="site"><a href="{{ site.galette_url | default: 'https://galette.eu' }}">Galette</a><a href="{{ home_url }}">{{ site.plugin.name | default: site.title | default: site.github.repository_name }}</a></p>
+      <div class="tools">
+        <nav aria-label="{{ site.title | default: site.github.repository_name }}">
+          <ul>
+            <li><a href="{{ home_url }}"{% if cur_ref == 'home' %} aria-current="page"{% endif %}>{{ t_nav_home }}</a></li>
+            {%- if doc_page %}
+            <li><a href="{{ doc_page.url | relative_url }}"{% if cur_ref == 'doc' %} aria-current="page"{% endif %}>{{ t_nav_doc }}</a></li>
+            {%- endif %}
+            {%- if release_url %}
+            <li><a href="{{ release_url }}">{{ t_nav_download }}</a></li>
+            {%- endif %}
+          </ul>
+        </nav>
+        {% include langselector.html %}
+        {%- comment -%} Shown by the script, as it does nothing without it. {%- endcomment -%}
+        <button type="button" id="theme" data-dark="{{ t_theme_dark }}" data-light="{{ t_theme_light }}" hidden><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="cols">
+    <nav class="side menu" aria-label="{{ t_menu }}">
+      <details open>
+        <summary>{{ t_menu }}</summary>
+        <ul>
+          <li><a href="{{ home_url }}"{% if cur_ref == 'home' %} aria-current="page"{% endif %}>{{ t_nav_home }}</a></li>
+          {%- if doc_page %}
+          <li><a href="{{ doc_page.url | relative_url }}"{% if cur_ref == 'doc' %} aria-current="page"{% endif %}>{{ t_nav_doc }}</a></li>
+          {%- endif %}
+          {%- if tracker_url %}
+          <li><a href="{{ tracker_url }}">{{ t_nav_tracker }}</a></li>
+          {%- endif %}
+          {%- if site.github.repository_url %}
+          <li><a href="{{ site.github.repository_url }}">{{ t_nav_source }}</a></li>
+          {%- endif %}
+          <li><a href="{{ site.galette_url | default: 'https://galette.eu' }}">{{ t_galette_website }}</a></li>
+          <li><a href="{{ site.galette_doc_url | default: 'https://doc.galette.eu' }}">{{ t_galette_doc }}</a></li>
+        </ul>
+      </details>
+    </nav>
+    {%- if doc_toc != '' %}
+    <nav class="side toc" aria-label="{{ t_toc }}">
+      <details open>
+        <summary>{{ t_toc }}</summary>
+        <ul>{{ doc_toc }}</ul>
+      </details>
+    </nav>
+    {%- endif %}
+    <main id="page" tabindex="-1">
+      <h1>{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
+      <p class="lead">{{ page.description | default: site.description | default: site.github.project_tagline }}</p>
+      {%- if cur_ref == 'home' %}
+      <div class="get">{% include download.html %}{% include maintainer.html %}</div>
+      {%- endif %}
+      <div id="content">
+        {{ doc_html }}
+      </div>
+    </main>
+  </div>
+  {% include footer.html %}
+  {% include scripts.html %}
+  {% include doc-scripts.html %}
+</body>

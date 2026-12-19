@@ -43,3 +43,7 @@ t_plugin_maps: Afficher les adhérents sur une carte.
 t_plugin_oauth2: Permettre aux adhérents de se connecter à d’autres sites avec leur compte Galette.
 t_plugin_objectslend: Prêter ou louer le matériel de l’association.
 t_plugin_stripe: Recevoir cotisations et dons en ligne avec Stripe.
+t_skip: Aller au contenu
+t_toc: Sur cette page
+t_theme_dark: Thème sombre
+t_theme_light: Thème clair

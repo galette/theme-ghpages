@@ -1,0 +1,2 @@
+# CI only, overlaid on _config.yml to build the demo in the reading layout.
+doc_layout: true

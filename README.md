@@ -55,6 +55,7 @@ break the moment it went private.
 | `galette_doc_url` | no | Overrides the “Galette documentation” menu entry |
 | `galette_contact_url` | no | Overrides the “Get in touch” target |
 | `landing` | no | Pages shown as a [presentation](#presentation-pages) instead of as documentation |
+| `doc_layout` | no | `true` shows the other pages in the [reading layout](#reading-layout) |
 | `related` | no | Plugins suggested at the end of a presentation page |
 | `galette_plugins_url` | no | Overrides the “All plugins” target, at the end of a presentation page |
 
@@ -307,6 +308,26 @@ language. In the laptop a landscape picture reads best.
 
 The home page carries the download cartouche. Any other page has a button to the
 home page instead, as it may well be about a version that is not released yet.
+
+### Reading layout
+
+A layout for long documentation, in the style of the presentation pages. A site asks
+for it in `_config.yml`, for all its pages but those listed in `landing`:
+
+```yaml
+doc_layout: true
+```
+
+Without it nothing changes, and nothing changes in the Markdown either way. The page
+gets a low yellow header, the menu on one side, and on the other its own contents,
+made from the `##` and `###` headings when there are at least two. Both lists fold on
+a narrow screen. The download cartouche and the maintainer are on the home page only;
+the header links to the release everywhere.
+
+Colours are light or dark, as the visitor prefers. A button changes that, and the
+choice is kept in the browser (`doc-theme` in the local storage).
+
+Its stylesheet, `assets/css/doc.css`, replaces `style.css` rather than adding to it.
 
 ### Wide content
 

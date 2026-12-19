@@ -12,7 +12,15 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ '/assets/images/og_image.jpg' | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
+  {%- if is_doc %}
+  <link rel="stylesheet" href="{{ '/assets/css/doc.css' | relative_url }}">
+  <script>
+    /* Before the page is drawn, or a visitor who chose a theme sees the other flash. */
+    try { var t = localStorage.getItem('doc-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  {%- else %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- endif %}
   {%- if is_landing %}
   <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
   {%- endif %}

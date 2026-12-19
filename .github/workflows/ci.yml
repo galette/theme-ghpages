@@ -238,6 +238,29 @@ jobs:
           done
           if grep -q 'landing' _site/assets/css/style.css; then exit 1; fi
 
+      # Asked for site-wide, so built apart: the demo itself shows the default layout.
+      - name: Check the reading layout
+        run: |
+          if grep -rq 'doc.css\|class="doc"' _site --include='*.html'; then exit 1; fi
+          bundle exec jekyll build --trace \
+            --config _config.yml,test/_config-doc.yml -d _site-doc
+          for page in index demo fr/demo; do
+            html="_site-doc/$page.html"
+            grep -q '<body class="doc">' "$html"
+            grep -q 'assets/css/doc.css' "$html"
+            if grep -q 'assets/css/style.css' "$html"; then exit 1; fi
+          done
+          # One entry per second- and third-level heading, leading to it.
+          for page in demo fr/demo; do
+            html="_site-doc/$page.html"
+            diff <(grep -oE '<h[23] id="[^"]*"' "$html" | cut -d'"' -f2) \
+              <(grep -oE '<li( class="sub")?><a href="#[^"]*"' "$html" | sed 's/.*#//; s/"//')
+          done
+          # A presentation page stays one, whatever the others look like.
+          grep -q '<body class="landing">' _site-doc/landing-demo.html
+          if grep -q 'doc.css' _site-doc/landing-demo.html; then exit 1; fi
+          grep -q 'data-theme' _site-doc/assets/css/doc.css
+
       - name: Check right-to-left support is wired
         run: grep -q 'bg-rtl.png' _site/assets/css/style.css
 

@@ -1,0 +1,37 @@
+// Fonts are resolved relatively to the compiled stylesheet, so the theme works
+// under any `baseurl` (`/plugin-fullcard` on project pages, `/` elsewhere).
+@font-face {
+    font-family: 'PtSans';
+    src: url('#{$assets-path}/fonts/ptsans-regular-webfont.woff2') format('woff2'),
+         url('#{$assets-path}/fonts/ptsans-regular-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PtSans';
+    src: url('#{$assets-path}/fonts/ptsans-bold-webfont.woff2') format('woff2'),
+         url('#{$assets-path}/fonts/ptsans-bold-webfont.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PtSans';
+    src: url('#{$assets-path}/fonts/ptsans-italic-webfont.woff2') format('woff2'),
+         url('#{$assets-path}/fonts/ptsans-italic-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PtSans';
+    src: url('#{$assets-path}/fonts/ptsans-bolditalic-webfont.woff2') format('woff2'),
+         url('#{$assets-path}/fonts/ptsans-bolditalic-webfont.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
