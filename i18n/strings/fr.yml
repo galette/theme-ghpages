@@ -29,3 +29,17 @@ t_img_close: Fermer l'image
 t_img_prev: Image précédente
 t_img_next: Image suivante
 t_img_counter: Image %s de %s
+t_plugin_site: Voir le site du plugin
+t_related: À découvrir aussi
+t_all_plugins: Tous les plugins
+t_all_plugins_desc: Tout ce qui peut s’ajouter à Galette.
+t_galette_tagline: Galette, un outil libre de gestion d’adhérents pour les associations
+t_plugin_activities: Gérer les activités de l’association et les inscriptions à chacune.
+t_plugin_auto: Suivre les véhicules d’un club automobile et leurs propriétaires.
+t_plugin_events: Organiser des événements et gérer les réservations des adhérents.
+t_plugin_helloasso: Recevoir cotisations et dons en ligne avec HelloAsso.
+t_plugin_legalnotices: Publier vos mentions légales et votre politique de confidentialité.
+t_plugin_maps: Afficher les adhérents sur une carte.
+t_plugin_oauth2: Permettre aux adhérents de se connecter à d’autres sites avec leur compte Galette.
+t_plugin_objectslend: Prêter ou louer le matériel de l’association.
+t_plugin_stripe: Recevoir cotisations et dons en ligne avec Stripe.

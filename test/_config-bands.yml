@@ -1,0 +1,4 @@
+# CI only, overlaid on _config.yml to build the demo with the colours of some bands
+# marked, where _config.yml leaves them all to take their turn.
+landing:
+  landing-demo: [grey, black, black]

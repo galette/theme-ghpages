@@ -1,0 +1,92 @@
+{%- comment -%}
+The body of a presentation page: a bar of links, a yellow header carrying the
+Galette biscuit and one screen of the plugin in a laptop, the page cut into bands
+by landing-bands.html, then the neighbouring plugins.
+
+Used instead of the documentation layout for the pages a site lists in `landing`.
+The page itself stays plain Markdown: what opens it, before its first second-level
+heading, goes to the header — the text under the title, the first picture that is
+alone in its paragraph into the laptop.
+
+The header sits outside #content on purpose: scripts.html turns any list of
+download links found there into badges, and the download cartouche is one.
+
+Expects the same variables as default.html.
+{%- endcomment -%}
+{%- include nav-urls.html -%}
+{%- capture landing_html -%}{% include content.html %}{%- endcapture -%}
+{%- comment -%}
+A page starting on a heading has no introduction, and `split` then gives an empty
+first part: the first one is always the introduction.
+{%- endcomment -%}
+{%- assign landing_parts = landing_html | split: '<h2' -%}
+{%- assign landing_intro = landing_parts | first -%}
+{%- include landing-media.html html=landing_intro -%}
+<body class="landing">
+  <header class="band yellow hero">
+    <div class="biscuit"><img src="{{ '/assets/images/biscuit.svg' | relative_url }}" alt="" width="440" height="433"></div>
+    <div class="in">
+      <div class="landing-bar">
+        <nav aria-label="{{ t_menu }}">
+          <ul>
+            <li><a href="{{ home_url }}"{% if cur_ref == 'home' %} aria-current="page"{% endif %}>{{ t_nav_home }}</a></li>
+            {%- if doc_page %}
+            <li><a href="{{ doc_page.url | relative_url }}">{{ t_nav_doc }}</a></li>
+            {%- endif %}
+            {%- if tracker_url %}
+            <li><a href="{{ tracker_url }}">{{ t_nav_tracker }}</a></li>
+            {%- endif %}
+            {%- if site.github.repository_url %}
+            <li><a href="{{ site.github.repository_url }}">{{ t_nav_source }}</a></li>
+            {%- endif %}
+          </ul>
+        </nav>
+        {% include langselector.html %}
+      </div>
+      <div class="two">
+        <div class="pitch">
+          <p class="name">{{ page.title | default: site.title | default: site.github.repository_name }}</p>
+          <h1>{{ page.description | default: site.description | default: site.github.project_tagline }}</h1>
+          <div class="lead">{{ lm_text }}</div>
+          <div class="go">
+            {%- comment -%}
+            The cartouche offers the released version. Any page but the home may
+            well be about another one, so it links to the home page instead.
+            {%- endcomment -%}
+            {%- if cur_ref == 'home' -%}
+              {%- include download.html -%}
+            {%- else -%}
+              <a class="btn" href="{{ home_url }}">{{ t_plugin_site }}</a>
+            {%- endif -%}
+            {%- include maintainer.html -%}
+          </div>
+        </div>
+        {%- if lm_media != '' %}
+        <div class="laptop"><div class="screen">{{ lm_media }}</div></div>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    {%- include landing-bands.html -%}
+  </main>
+  <div class="band grey closing">
+    <div class="in">
+      {%- if site.related %}
+      <h2>{{ t_related }}</h2>
+      <ul class="next">
+        {%- for related in site.related -%}
+          {%- include plugins.html id=related -%}
+          {%- if pl_name %}
+        <li><a href="{{ pl_url }}"><strong>{{ pl_name }}</strong><span>{{ pl_desc }}</span></a></li>
+          {%- endif -%}
+        {%- endfor %}
+        <li><a href="{{ site.galette_plugins_url | default: 'https://galette.eu/site/plugins/' }}"><strong>{{ t_all_plugins }}</strong><span>{{ t_all_plugins_desc }}</span></a></li>
+      </ul>
+      {%- endif %}
+      <p class="site"><a href="{{ site.galette_url | default: 'https://galette.eu' }}">galette.eu</a> <span>{{ t_galette_tagline }}</span></p>
+      {% include footer.html %}
+    </div>
+  </div>
+  {% include scripts.html %}
+</body>

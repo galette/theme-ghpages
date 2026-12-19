@@ -1,0 +1,27 @@
+{%- comment -%}
+Takes the pictures out of a piece of rendered page, so that they can be laid next
+to the text. Usage: {% include landing-media.html html=some_html %}
+
+  lm_text    the piece without them
+  lm_media   the pictures, each in its own paragraph, or an empty string
+
+Only a picture alone in its paragraph is taken: one written in the middle of a
+sentence belongs there. kramdown renders the former as `<p><img … /></p>`.
+{%- endcomment -%}
+{%- assign lm_chunks = include.html | split: '<p><img ' -%}
+{%- assign lm_text = '' -%}
+{%- assign lm_media = '' -%}
+{%- for lm_chunk in lm_chunks -%}
+  {%- if forloop.first -%}{%- assign lm_text = lm_chunk -%}{%- continue -%}{%- endif -%}
+  {%- assign lm_img = lm_chunk | split: '</p>' | first -%}
+  {%- assign lm_tags = lm_img | split: '>' | size -%}
+  {%- assign lm_end = lm_img | strip | slice: -2, 2 -%}
+  {%- if lm_tags == 1 and lm_end == '/>' -%}
+    {%- capture lm_whole -%}{{ lm_img }}</p>{%- endcapture -%}
+    {%- assign lm_rest = lm_chunk | remove_first: lm_whole -%}
+    {%- assign lm_media = lm_media | append: '<p><img ' | append: lm_whole -%}
+    {%- assign lm_text = lm_text | append: lm_rest -%}
+  {%- else -%}
+    {%- assign lm_text = lm_text | append: '<p><img ' | append: lm_chunk -%}
+  {%- endif -%}
+{%- endfor -%}

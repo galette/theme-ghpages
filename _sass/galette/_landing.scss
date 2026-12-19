@@ -1,0 +1,614 @@
+/**
+# This file is part of Galette.
+#
+# Galette is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Galette is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with Galette.  If not, see https://www.gnu.org/licenses/
+*/
+
+/** Presentation pages, loaded on top of style.css and by them alone: yellow,
+    black and grey bands, after the Galette posters. Every rule is scoped to
+    body.landing. Logical properties throughout, so that a right-to-left page
+    is mirrored with nothing more. There is one scheme, a dark one, whatever the
+    visitor prefers. */
+
+// Quoted: Ruby Sass 3 has a max() of its own, which refuses to mix units.
+$landing-gutter: #{"max(5vw, 16px)"};
+$landing-ink:    $galette-dark-grey;
+
+body.landing {
+    --bg: #19191a;
+    --ink: #f3f2ef;
+    --soft: #b9bcbe;
+    --line: #3c3c3d;
+    --grey: #303032;
+    --link: #8ccbe6;
+    color-scheme: dark;
+
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    overflow-x: clip;
+
+    h1, h2, h3, h4, p, ul, ol {
+        margin: 0;
+    }
+
+    h1 {
+        font-size: clamp(34px, 4.6vw, 52px);
+        line-height: 1.05;
+        text-wrap: balance;
+    }
+
+    h2 {
+        font-size: clamp(28px, 3.6vw, 38px);
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    h3 {
+        font-size: 20px;
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+
+    a {
+        color: var(--link);
+        text-decoration: underline;
+
+        &:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+    }
+
+    img {
+        height: auto;
+    }
+}
+
+.landing {
+    .band {
+        position: relative;
+        height: auto;
+        padding: clamp(44px, 6vw, 84px) $landing-gutter;
+
+        &.yellow {
+            background: $galette-orange;
+            color: $landing-ink;
+        }
+
+        &.grey {
+            background: var(--grey);
+            color: #fff;
+
+            p, li {
+                color: #cfd0d0;
+            }
+
+            strong {
+                color: #fff;
+            }
+        }
+
+        &.yellow a,
+        &.grey a {
+            color: inherit;
+        }
+    }
+
+    .in {
+        position: relative;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .two {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+
+        &.flip {
+            grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+
+            > .shots {
+                order: -1;
+            }
+        }
+    }
+
+    .pair {
+        align-items: start;
+
+        .fact {
+            border-top: 0;
+            padding: 0;
+        }
+    }
+
+    /** Header */
+    .hero {
+        padding-top: 18px;
+    }
+
+    /* Cut by a box of its own: clipping the header would also cut the list of
+       languages, which can be taller than it. */
+    .biscuit {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        overflow: hidden;
+        pointer-events: none;
+
+        img {
+            position: absolute;
+            top: -120px;
+            inset-inline-end: -90px;
+            width: clamp(340px, 33vw, 440px);
+            max-width: none;
+        }
+    }
+
+    .landing-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 22px;
+        font-size: 15px;
+        margin-bottom: clamp(30px, 5vw, 64px);
+        /* Clear of the biscuit. */
+        padding-inline-end: clamp(120px, 27vw, 340px);
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav:first-child ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 22px;
+        }
+
+        nav:first-child a {
+            display: inline-block;
+            padding: 4px 0;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        a[aria-current] {
+            font-weight: 700;
+        }
+    }
+
+    .langpicker {
+        font-size: inherit;
+
+        summary {
+            border-color: $landing-ink;
+            color: $landing-ink;
+
+            &:hover {
+                background: rgba(0, 0, 0, .08);
+            }
+
+            &:focus-visible {
+                outline-color: $landing-ink;
+            }
+        }
+
+        ul {
+            inset-inline-start: 0;
+            inset-inline-end: auto;
+        }
+
+        ul a {
+            color: $landing-ink;
+            text-decoration: none;
+
+            &:hover, &:focus {
+                color: #fff;
+            }
+        }
+    }
+
+    .pitch {
+        max-width: 42em;
+    }
+
+    .name {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 1.25;
+        margin-bottom: 26px;
+    }
+
+    .lead {
+        font-size: clamp(18px, 1.7vw, 20px);
+        margin-top: 18px;
+        max-width: 34em;
+
+        p + p {
+            margin-top: 12px;
+        }
+    }
+
+    .go {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 24px;
+        margin-top: 28px;
+    }
+
+    /* A paragraph and not a row: words may follow the button. */
+    .words > p.go {
+        display: block;
+
+        > strong > a {
+            margin-inline-end: 12px;
+            margin-bottom: 8px;
+        }
+    }
+
+    .btn,
+    .go > strong > a {
+        display: inline-block;
+        background: $landing-ink;
+        border-radius: 6px;
+        font-weight: 700;
+        padding: 12px 22px;
+        text-decoration: none;
+
+        &:hover {
+            background: #000;
+        }
+    }
+
+    .band.yellow .btn,
+    .band .go > strong > a {
+        color: #fff;
+    }
+
+    .band.grey .go > strong > a {
+        background: $galette-orange;
+        color: $landing-ink;
+    }
+
+    .maintainer {
+        font-size: 15px;
+        margin: 0;
+        border-color: $landing-ink;
+    }
+
+    /* Cut for the documentation header, where it is pushed to the far edge. */
+    aside#galette {
+        margin: 0;
+        max-width: 380px;
+        font-size: 15px;
+
+        a {
+            color: $landing-ink;
+        }
+
+        .compat:not(.compat-ok):not(.compat-stale) {
+            color: #55595c;
+        }
+    }
+
+    /** The screen of the header, in a laptop: a bare window laid on the page was
+        taken for a real one. */
+    .laptop {
+        position: relative;
+        margin: 90px 5% 24px;
+        padding: 1.8% 1.8% 2%;
+        background: #111;
+        border-radius: 18px 18px 0 0;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: -6%;
+            right: -6%;
+            top: 100%;
+            height: 16px;
+            background: linear-gradient(#f1f2f2, #a9acae);
+            border-radius: 2px 2px 14px 14px;
+        }
+
+        .screen {
+            overflow: hidden;
+            border-radius: 5px;
+            background: #fff;
+            line-height: 0;
+        }
+
+        img {
+            width: 100%;
+        }
+
+        p + p {
+            display: none;
+        }
+    }
+
+    /** Bands */
+    .words {
+        > * + * {
+            margin-top: 18px;
+        }
+
+        > h2 + * {
+            margin-top: 20px;
+        }
+
+        ul, ol {
+            padding-inline-start: 1.3em;
+        }
+
+        li + li {
+            margin-top: 6px;
+        }
+
+        li.point {
+            list-style: none;
+            margin: 0;
+            margin-inline-start: -1.3em;
+            padding: 11px 0;
+            border-top: 1px solid var(--line);
+
+            > strong:first-child {
+                display: block;
+            }
+        }
+
+        table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: .4em .6em;
+            text-align: start;
+        }
+
+        code, pre {
+            background: var(--grey);
+            color: var(--ink);
+            font-size: .88em;
+        }
+
+        pre {
+            overflow: auto;
+            padding: 1em;
+            border-radius: 6px;
+
+            code {
+                background: none;
+                padding: 0;
+                font-size: inherit;
+            }
+        }
+
+        blockquote {
+            margin-inline: 0;
+            padding-inline-start: 1em;
+            border-inline-start: 4px solid currentColor;
+        }
+
+        /* The fills of the documentation are translucent, for a white page.
+           Laid on white whatever the band, they stay the same box. */
+        blockquote.admonition {
+            margin-bottom: 0;
+            padding: 1em 1em 1em 2.5em;
+            border: 0;
+            border-radius: 10px;
+            background-color: #fff;
+            color: $landing-ink;
+
+            p, li, strong {
+                color: inherit;
+            }
+
+            a {
+                color: #005f85;
+            }
+
+            p:first-child {
+                text-indent: -1.5em;
+            }
+
+            &.admonition-note    { background-image: linear-gradient($galette-adm-note, $galette-adm-note); }
+            &.admonition-todo    { background-image: linear-gradient($galette-adm-todo, $galette-adm-todo); }
+            &.admonition-warning { background-image: linear-gradient($galette-adm-warning, $galette-adm-warning); }
+        }
+    }
+
+    .band.yellow li.point,
+    .band.yellow .fact {
+        border-color: rgba(0, 0, 0, .25);
+    }
+
+    .band.grey li.point,
+    .band.grey .fact {
+        border-color: rgba(255, 255, 255, .25);
+    }
+
+    .black .point,
+    .black .fact {
+        color: var(--soft);
+
+        strong, h3 {
+            color: var(--ink);
+        }
+    }
+
+    .words > p:not(.go) {
+        max-width: 42em;
+    }
+
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 clamp(24px, 4vw, 56px);
+        margin-top: 34px;
+    }
+
+    .two .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 clamp(22px, 3vw, 40px);
+    }
+
+    .fact {
+        border-top: 1px solid var(--line);
+        padding: 18px 0 24px;
+
+        > * + * {
+            margin-top: 6px;
+        }
+    }
+
+    .shots {
+        img {
+            display: block;
+            border: 1px solid #bbb;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .13);
+        }
+
+        p + p {
+            margin-top: 18px;
+        }
+    }
+
+    /** Neighbouring plugins, and the end of the page */
+    .next {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 28px 0 52px;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: block;
+            height: 100%;
+            padding: 20px 22px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .09);
+            text-decoration: none;
+
+            &:hover {
+                background: rgba(255, 255, 255, .15);
+            }
+        }
+
+        strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 22px;
+            line-height: 1.25;
+        }
+    }
+
+    .band.grey .next strong,
+    .band.grey .site a {
+        color: $galette-orange;
+    }
+
+    .site {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px 32px;
+
+        a {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1;
+            text-decoration: none;
+        }
+    }
+
+    .site-footer {
+        margin: 36px 0 0;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, .2);
+        font-size: 15px;
+        text-align: start;
+    }
+
+    .social-media-list {
+        margin-top: 14px;
+
+        a {
+            margin: 0;
+            margin-inline-end: 1em;
+            text-decoration: none;
+        }
+    }
+
+    @media (max-width: 860px) {
+        .two,
+        .two.flip {
+            grid-template-columns: minmax(0, 1fr);
+
+            > .shots {
+                order: 0;
+            }
+        }
+
+        .biscuit img {
+            width: 190px;
+            top: -58px;
+            inset-inline-end: -58px;
+        }
+
+        .landing-bar {
+            padding-inline-end: 130px;
+            min-height: 120px;
+            align-content: flex-start;
+        }
+
+        .laptop {
+            margin-top: 8px;
+        }
+
+        .facts,
+        .next {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .facts,
+        .two .facts,
+        .next {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
