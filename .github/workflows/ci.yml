@@ -214,6 +214,17 @@ jobs:
           diff <(ids _site/landing-demo.html) <(ids _site/fr/landing-demo.html)
           grep -q 'body.landing' _site/assets/css/landing.css
 
+      - name: Check the colours a site marks are the ones used
+        run: |
+          bundle exec jekyll build --trace \
+            --config _config.yml,test/_config-bands.yml -d _site-bands
+          colours() { grep -o '<section class="band [a-z]*' "$1" | sed 's/.* //' | tr '\n' ' '; }
+          for page in landing-demo fr/landing-demo; do
+            test "$(colours "_site/$page.html")" = "white yellow dark white yellow white "
+            # Three marked, the others take their turn.
+            test "$(colours "_site-bands/$page.html")" = "dark white white white yellow white "
+          done
+
       # Nine sites follow this branch with no pinned version: what is not asked for
       # must not show.
       - name: Check the other pages keep the documentation layout

@@ -5,8 +5,8 @@
 {%- include page-ref.html -%}
 {%- comment -%}
 A site lists in `landing` the pages shown as a presentation rather than as
-documentation, by the identity page-ref.html gives them. Without it nothing here
-changes.
+documentation, by the identity page-ref.html gives them: a plain list, or a map
+giving each page the colours of its bands. Without it nothing here changes.
 {%- endcomment -%}
 {%- assign is_landing = false -%}
 {%- if cur_ref != '' and site.landing contains cur_ref -%}{%- assign is_landing = true -%}{%- endif -%}

@@ -2,8 +2,9 @@
 The page below its introduction, one band per second-level heading. Reads
 `landing_parts`, the rendered page split on `<h2` by landing.html.
 
-The colours follow one another: white, yellow, black. The page closes on a black
-band, so a last one that would be black too stays white. A picture goes beside
+A site marks the colour of each band in its configuration, in the order of the
+page. A band left unmarked takes its turn: white, yellow, black. The page closes on
+a black band, so a last one whose turn is black stays white. A picture goes beside
 the text, on alternating sides. Third-level headings make blocks, side by side; one
 alone, with no picture, sits beside the text.
 
@@ -11,6 +12,7 @@ Cut here and not marked in the page, because a page Weblate rewrites can hold no
 Liquid tag and no kramdown attribute list.
 {%- endcomment -%}
 {%- assign lb_flip = false -%}
+{%- assign lb_marks = site.landing[cur_ref] -%}
 {%- for lb_part in landing_parts -%}
   {%- if forloop.first -%}{%- continue -%}{%- endif -%}
   {%- assign lb_turn = forloop.index0 | modulo: 3 -%}
@@ -19,6 +21,12 @@ Liquid tag and no kramdown attribute list.
     {%- when 2 -%}{%- assign lb_colour = 'yellow' -%}
     {%- else -%}{%- assign lb_colour = 'dark' -%}
       {%- if forloop.last -%}{%- assign lb_colour = 'white' -%}{%- endif -%}
+  {%- endcase -%}
+  {%- assign lb_index = forloop.index0 | minus: 1 -%}
+  {%- case lb_marks[lb_index] -%}
+    {%- when 'white' -%}{%- assign lb_colour = 'white' -%}
+    {%- when 'yellow' -%}{%- assign lb_colour = 'yellow' -%}
+    {%- when 'black' -%}{%- assign lb_colour = 'dark' -%}
   {%- endcase -%}
   {%- capture lb_html -%}<h2{{ lb_part }}{%- endcapture -%}
   {%- include landing-media.html html=lb_html -%}
