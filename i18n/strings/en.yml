@@ -41,3 +41,7 @@ t_plugin_maps: Show members on a map.
 t_plugin_oauth2: Let members log in to other websites with their Galette account.
 t_plugin_objectslend: Lend or rent the equipment of your association.
 t_plugin_stripe: Receive membership fees and donations online with Stripe.
+t_skip: Skip to content
+t_toc: On this page
+t_theme_dark: Dark theme
+t_theme_light: Light theme

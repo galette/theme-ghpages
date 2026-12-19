@@ -10,10 +10,18 @@ giving each page the colours of its bands. Without it nothing here changes.
 {%- endcomment -%}
 {%- assign is_landing = false -%}
 {%- if cur_ref != '' and site.landing contains cur_ref -%}{%- assign is_landing = true -%}{%- endif -%}
+{%- comment -%}
+`doc_layout: true` asks for the reading layout on every page that is not a
+presentation. It has a stylesheet of its own, loaded instead of style.css.
+{%- endcomment -%}
+{%- assign is_doc = false -%}
+{%- if site.doc_layout and is_landing == false -%}{%- assign is_doc = true -%}{%- endif -%}
 <html lang="{{ cur_html_lang }}" dir="{{ cur_dir }}">
   {%- include head.html -%}
   {%- if is_landing -%}
     {%- include landing.html -%}
+  {%- elsif is_doc -%}
+    {%- include doc.html -%}
   {%- else -%}
   <body>
     {%- include header.html -%}

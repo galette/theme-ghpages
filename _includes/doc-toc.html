@@ -1,0 +1,23 @@
+{%- comment -%}
+The second- and third-level headings of a rendered page, as list items linking to
+them. Usage: {% include doc-toc.html html=rendered_body %}
+
+Outputs nothing for fewer than two headings: there is nothing to choose from.
+A heading opens as `<hN id="`, see heading-ids.html.
+{%- endcomment -%}
+{%- assign toc_count = 0 -%}
+{%- capture toc_items -%}
+  {%- assign toc_chunks = include.html | split: '<h' -%}
+  {%- for chunk in toc_chunks -%}
+    {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+    {%- assign toc_level = chunk | slice: 0, 1 -%}
+    {%- assign toc_attr = chunk | slice: 1, 5 -%}
+    {%- if '23' contains toc_level and toc_attr == ' id="' -%}
+      {%- assign toc_count = toc_count | plus: 1 -%}
+      {%- assign toc_id = chunk | split: '"' | slice: 1 | first -%}
+      {%- assign toc_text = chunk | split: '</h' | first | prepend: '<h' | strip_html | strip -%}
+      <li{% if toc_level == '3' %} class="sub"{% endif %}><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if toc_count > 1 -%}{{ toc_items }}{%- endif -%}
