@@ -228,6 +228,14 @@ jobs:
             test "$(colours "_site-bands/$page.html")" = "grey black black black yellow black "
           done
 
+      - name: Check a home page offers the release with one button
+        run: |
+          html=_site-bands/index.html
+          grep -q '<body class="landing">' "$html"
+          grep -q '<a class="btn" href="https://galette.eu/download/galette-1.2.1.tar.bz2">Download 1.2.1</a>' "$html"
+          grep -q '<span class="compat compat-ok">' "$html"
+          if grep -q 'id="galette"' "$html"; then exit 1; fi
+
       # Nine sites follow this branch with no pinned version: what is not asked for
       # must not show.
       - name: Check the other pages keep the documentation layout
