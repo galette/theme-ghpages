@@ -1,7 +1,7 @@
 <script>
-  /* The reading layout: the theme button, the two lists that fold on a narrow
+  /* The reading layout: the theme button, the contents that fold on a narrow
      screen, and the section being read. Without any of it the page follows the
-     visitor's preference and both lists stay open. */
+     visitor's preference and the contents stay open. */
   (function () {
     var root = document.documentElement;
     var button = document.getElementById('theme');
@@ -23,25 +23,21 @@
       label();
     });
 
-    /* Same widths as _doc.scss. Beside the text a list is always open, and its
+    /* Same width as _doc.scss. Beside the text the list is always open, and its
        title is only a title. */
-    function fold(selector, query) {
-      var details = document.querySelector(selector);
-      if (!details) return;
-      var narrow = window.matchMedia(query);
-      var summary = details.querySelector('summary');
-      function fit() {
-        details.open = !narrow.matches;
-        if (narrow.matches) { summary.removeAttribute('tabindex'); } else { summary.tabIndex = -1; }
-      }
-      fit();
-      narrow.addEventListener('change', fit);
-      summary.addEventListener('click', function (event) {
-        if (!narrow.matches) event.preventDefault();
-      });
+    var details = document.querySelector('.toc details');
+    if (!details) return;
+    var narrow = window.matchMedia('(max-width: 900px)');
+    var summary = details.querySelector('summary');
+    function fit() {
+      details.open = !narrow.matches;
+      if (narrow.matches) { summary.removeAttribute('tabindex'); } else { summary.tabIndex = -1; }
     }
-    fold('.menu details', '(max-width: 820px)');
-    fold('.toc details', '(max-width: 1180px)');
+    fit();
+    narrow.addEventListener('change', fit);
+    summary.addEventListener('click', function (event) {
+      if (!narrow.matches) event.preventDefault();
+    });
 
     var entries = [];
     document.querySelectorAll('.toc a').forEach(function (link) {

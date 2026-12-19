@@ -1,4 +1,11 @@
 <footer class="site-footer">
+  {%- comment -%} The reading layout has no sidebar to put these two in. {%- endcomment -%}
+  {%- if is_doc %}
+  <p class="footer-line">
+    <a href="{{ site.galette_url | default: 'https://galette.eu' }}">{{ t_galette_website }}</a> &mdash;
+    <a href="{{ site.galette_doc_url | default: 'https://doc.galette.eu' }}">{{ t_galette_doc }}</a>
+  </p>
+  {%- endif %}
   <p class="footer-line">
     {%- if site.maintainer == 'core' -%}
       {{ t_maint_core_footer }}
