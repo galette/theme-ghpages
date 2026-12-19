@@ -24,11 +24,12 @@ t_adm_warning: Avertissement
 t_adm_todo: À faire
 t_compat_galette: Compatible Galette %s
 t_compat_outdated: Ce plugin n'est pas compatible avec la dernière version de 
-  Galette (%).
+  Galette (%s).
 t_img_close: Fermer l'image
 t_img_prev: Image précédente
 t_img_next: Image suivante
 t_img_counter: Image %s de %s
+t_download: Télécharger %s
 t_plugin_site: Voir le site du plugin
 t_related: À découvrir aussi
 t_all_plugins: Tous les plugins

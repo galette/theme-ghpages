@@ -306,7 +306,8 @@ the end of the page is grey already.
 Take screenshots around 1400 pixels wide, in English: one picture serves every
 language. In the laptop a landscape picture reads best.
 
-The home page carries the download cartouche. Any other page has a button to the
+The home page has a button to download the latest release, with the Galette it is
+compatible with, and no link to the nightly. Any other page has a button to the
 home page instead, as it may well be about a version that is not released yet.
 
 ### Reading layout

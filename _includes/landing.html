@@ -9,7 +9,7 @@ heading, goes to the header — the text under the title, the first picture that
 alone in its paragraph into the laptop.
 
 The header sits outside #content on purpose: scripts.html turns any list of
-download links found there into badges, and the download cartouche is one.
+download links found there into badges, and the header has its own button.
 
 Expects the same variables as default.html.
 {%- endcomment -%}
@@ -50,11 +50,19 @@ first part: the first one is always the introduction.
           <div class="lead">{{ lm_text }}</div>
           <div class="go">
             {%- comment -%}
-            The cartouche offers the released version. Any page but the home may
-            well be about another one, so it links to the home page instead.
+            One button for the released version, as on the home page of galette.eu:
+            the cartouche and its nightly are for the documentation. Any page but
+            the home may well be about another version, so it links to the home
+            page instead.
             {%- endcomment -%}
             {%- if cur_ref == 'home' -%}
-              {%- include download.html -%}
+              {%- include download-urls.html -%}
+              {%- if release_url %}
+              <div class="get">
+                <a class="btn" href="{{ release_url }}">{{ t_download | replace: '%s', dl_version | strip }}</a>
+                {% include requires.html label=compat_label rank=compat_rank %}
+              </div>
+              {%- endif -%}
             {%- else -%}
               <a class="btn" href="{{ home_url }}">{{ t_plugin_site }}</a>
             {%- endif -%}

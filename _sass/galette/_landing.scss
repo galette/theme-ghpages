@@ -306,18 +306,36 @@ body.landing {
         border-color: $landing-ink;
     }
 
-    /* Cut for the documentation header, where it is pushed to the far edge. */
-    aside#galette {
-        margin: 0;
-        max-width: 380px;
-        font-size: 15px;
+    /** The download button, and what it is compatible with: a line of text under
+        it, and not the pill cut for the cartouche. */
+    .get {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 6px;
 
-        a {
-            color: $landing-ink;
+        .btn {
+            text-align: center;
         }
 
-        .compat:not(.compat-ok):not(.compat-stale) {
-            color: #55595c;
+        .compat {
+            border: 0;
+            padding: 0;
+            font-size: 15px;
+
+            /* The colours of the pill are too light on yellow. */
+            &.compat-ok {
+                color: darken($galette-compat-ok, 11%);
+            }
+
+            &.compat-stale {
+                color: darken($galette-compat-stale, 12%);
+            }
+        }
+
+        /* Level with the button, and not with the button and its line. */
+        + .maintainer {
+            align-self: flex-start;
+            margin-top: 8px;
         }
     }
 
