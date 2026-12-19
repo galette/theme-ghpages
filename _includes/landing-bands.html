@@ -3,8 +3,8 @@ The page below its introduction, one band per second-level heading. Reads
 `landing_parts`, the rendered page split on `<h2` by landing.html.
 
 A site marks the colour of each band in its configuration, in the order of the
-page. A band left unmarked takes its turn: white, yellow, black. The page closes on
-a black band, so a last one whose turn is black stays white. A picture goes beside
+page. A band left unmarked takes its turn: black, yellow, grey. The page closes on
+a grey band, so a last one whose turn is grey stays black. A picture goes beside
 the text, on alternating sides. Third-level headings make blocks, side by side; one
 alone, with no picture, sits beside the text.
 
@@ -17,16 +17,16 @@ Liquid tag and no kramdown attribute list.
   {%- if forloop.first -%}{%- continue -%}{%- endif -%}
   {%- assign lb_turn = forloop.index0 | modulo: 3 -%}
   {%- case lb_turn -%}
-    {%- when 1 -%}{%- assign lb_colour = 'white' -%}
+    {%- when 1 -%}{%- assign lb_colour = 'black' -%}
     {%- when 2 -%}{%- assign lb_colour = 'yellow' -%}
-    {%- else -%}{%- assign lb_colour = 'dark' -%}
-      {%- if forloop.last -%}{%- assign lb_colour = 'white' -%}{%- endif -%}
+    {%- else -%}{%- assign lb_colour = 'grey' -%}
+      {%- if forloop.last -%}{%- assign lb_colour = 'black' -%}{%- endif -%}
   {%- endcase -%}
   {%- assign lb_index = forloop.index0 | minus: 1 -%}
   {%- case lb_marks[lb_index] -%}
-    {%- when 'white' -%}{%- assign lb_colour = 'white' -%}
+    {%- when 'black' -%}{%- assign lb_colour = 'black' -%}
     {%- when 'yellow' -%}{%- assign lb_colour = 'yellow' -%}
-    {%- when 'black' -%}{%- assign lb_colour = 'dark' -%}
+    {%- when 'grey' -%}{%- assign lb_colour = 'grey' -%}
   {%- endcase -%}
   {%- capture lb_html -%}<h2{{ lb_part }}{%- endcapture -%}
   {%- include landing-media.html html=lb_html -%}

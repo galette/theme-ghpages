@@ -262,7 +262,7 @@ heading: Weblate would hand it to translators.
 
 ### Presentation pages
 
-A page can be shown as a presentation, in yellow, white and black bands, rather
+A page can be shown as a presentation, in yellow, black and grey bands, rather
 than as documentation. [The demo](https://galette.github.io/theme-ghpages/landing-demo.html)
 is one. A site asks for it in `_config.yml`:
 
@@ -271,16 +271,16 @@ landing: [home]                 # the home page; any other by its file name
 related: [events, maps]         # ids are listed in _includes/plugins.html
 ```
 
-To choose the colour of each band, give the page a list of `white`, `yellow` and
-`black`, in the order of its `##` headings:
+To choose the colour of each band, give the page a list of `black`, `yellow` and
+`grey`, in the order of its `##` headings:
 
 ```yaml
 landing:
-  home: [white, yellow, black, white, yellow]
+  home: [black, yellow, grey, black, yellow]
 ```
 
-The header is always yellow and the end of the page black. The same colours are
-used in a dark scheme, where white becomes nearly black.
+The header is always yellow and the end of the page grey. Visitors all get the same
+colours, whether they prefer a light or a dark scheme.
 
 Without `landing`, nothing changes. It goes in the configuration and not in the
 page, whose front matter is offered to translators.
@@ -293,14 +293,14 @@ The page stays plain Markdown:
 | `description` | the title itself, so make it a sentence that says what the plugin is for |
 | text before the first `##` | the introduction, under the title |
 | first picture before the first `##` | the screen of the laptop |
-| each `##` | a band, of the colour marked for it, else white, yellow, black in turn |
+| each `##` | a band, of the colour marked for it, else black, yellow, grey in turn |
 | a picture alone in its paragraph | beside the text of its band, on alternating sides |
 | each `###` | a block, side by side with the others of its band, or beside the text when it is alone |
 | a list item opening in bold | a point, the bold words as its title |
 | a paragraph opening on a link in bold | a button: `**[Text](address)**` |
 
-With no colour marked, the last band is white when its turn would be black, since
-the end of the page is black already.
+With no colour marked, the last band is black when its turn would be grey, since
+the end of the page is grey already.
 
 Take screenshots around 1400 pixels wide, in English: one picture serves every
 language. In the laptop a landscape picture reads best.

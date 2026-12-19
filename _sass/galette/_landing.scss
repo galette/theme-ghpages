@@ -1,247 +1,38 @@
-/** Opening a screenshot at full size.
-
-    The content column is narrower than the captures it carries, so scripts.html
-    wraps every image it shrinks in a button and opens it in a <dialog>. Nothing
-    here applies until that script has run: without it the images stay images,
-    which is what the pages have always been. */
-
-/** The wrapper the script puts around an eligible image. A button, because that
-    is what it behaves like — but it must leave no trace of one around the
-    picture. */
-.zoomable {
-    display: block;
-    margin: 0 auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: zoom-in;
-    /* The button is only as wide as its image, so the outline traces the
-       picture rather than the column. */
-    max-width: 100%;
-    line-height: 0;
-
-    &:focus-visible {
-        outline: 2px solid $galette-blue;
-        outline-offset: 2px;
-    }
-}
-
-dialog.lightbox {
-    /* The dialog is the whole viewport: the image is centred inside it, and the
-       area around it is what a click closes. */
-    max-width: 100vw;
-    max-height: 100vh;
-    width: 100vw;
-    height: 100vh;
-    /* The horizontal swipe belongs to the viewer, not to the browser's back
-       gesture. Vertical panning and pinching stay with the browser: naming
-       pan-y alone would also take zooming away, which is the one thing a reader
-       opening a screenshot at full size might still want. */
-    touch-action: pan-y pinch-zoom;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    overflow: hidden;
-
-    /* Only once open. A `display` set unconditionally would beat the browser's
-       own `dialog:not([open]) { display: none }` — author styles win over the
-       user-agent sheet whatever the specificity — and the closed viewer would
-       sit at the foot of the page, laid out and visible. */
-    &[open] {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        grid-template-rows: auto 1fr auto;
-        align-items: center;
-        justify-items: center;
-        gap: .5em;
-    }
-
-    &::backdrop {
-        background: rgba(15, 15, 17, 0.93);
-    }
-
-    .lightbox-bar {
-        grid-column: 1 / 4;
-        grid-row: 1;
-        align-self: start;
-        justify-self: stretch;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1em;
-        padding: .6em 1em;
-        color: #fff;
-    }
-
-    .lightbox-counter {
-        font-size: $small-font-size;
-    }
-
-    .lightbox-view {
-        grid-column: 2;
-        grid-row: 2;
-        /* Its natural size, capped by the viewport — the point of the exercise
-           is to stop the content column deciding. */
-        max-width: 95vw;
-        max-height: 78vh;
-        object-fit: contain;
-    }
-
-    .lightbox-caption {
-        grid-column: 1 / 4;
-        grid-row: 3;
-        margin: 0;
-        padding: .6em 1.5em 1.2em;
-        max-width: 60ch;
-        color: #fff;
-        text-align: center;
-        font-size: $small-font-size;
-    }
-
-    .lightbox-prev {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .lightbox-next {
-        grid-column: 3;
-        grid-row: 2;
-    }
-
-    button {
-        border: 0;
-        background: none;
-        color: #fff;
-        font: inherit;
-        line-height: 1;
-        cursor: pointer;
-        padding: .2em .5em;
-        border-radius: 4px;
-
-        &:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        &:focus-visible {
-            outline: 2px solid $galette-orange;
-            outline-offset: 2px;
-        }
-    }
-
-    /* Targets before glyphs. A chevron is a thin thing to aim at, and these are
-       the controls a reader uses most, so they get a square big enough for a
-       finger — 3.4em is 48px at the body size, past the 44px a touch target
-       wants — and a disc dark enough to stay findable over a pale screenshot. */
-    .lightbox-prev,
-    .lightbox-next {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 3.4em;
-        height: 3.4em;
-        padding: 0;
-        /* Off the viewport edge, where a disc flush against it reads as clipped. */
-        margin-inline: .6em;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.4);
-
-        &:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-    }
-
-    /* The close button is in the bar, where nothing crowds it, so it stays
-       visually light — but it is aimed at with a thumb too, and gets the same
-       floor. */
-    .lightbox-close {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 3.2em;
-        height: 3.2em;
-        padding: 0;
-        border-radius: 50%;
-    }
-
-    /* Sized in em, so an icon keeps its proportion inside the disc whatever the
-       button measures. Nothing here depends on a font being loaded, or on where
-       that font decides to sit a glyph. */
-    .lightbox-icon {
-        width: 1.7em;
-        height: 1.7em;
-        display: block;
-    }
-
-    .lightbox-close .lightbox-icon {
-        width: 1.4em;
-        height: 1.4em;
-    }
-
-    /* U+2039 and its pair were mirrored by the browser in a right-to-left page;
-       a path is not, so the arrows are turned over here instead. */
-    [dir="rtl"] & .lightbox-prev .lightbox-icon,
-    [dir="rtl"] & .lightbox-next .lightbox-icon {
-        transform: scaleX(-1);
-    }
-}
-
-/* On a narrow screen the arrows would eat the width the picture needs — two 48px
-   squares out of 360 is a third of it — so they move on top of it instead, at
-   the edges where a thumb reaches. They keep their size: this is the one place
-   where the target matters most. */
-@media screen and (max-width: $galette-large) {
-    dialog.lightbox {
-        &[open] {
-            grid-template-columns: 1fr;
-            gap: .2em;
-        }
-
-        .lightbox-bar,
-        .lightbox-caption {
-            grid-column: 1;
-        }
-
-        .lightbox-view {
-            grid-column: 1;
-            max-width: 100vw;
-        }
-
-        .lightbox-prev,
-        .lightbox-next {
-            position: absolute;
-            top: 50%;
-            margin-inline: 0;
-            transform: translateY(-50%);
-        }
-
-        .lightbox-prev {
-            inset-inline-start: .4em;
-        }
-
-        .lightbox-next {
-            inset-inline-end: .4em;
-        }
-    }
-}
+/**
+# This file is part of Galette.
+#
+# Galette is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Galette is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with Galette.  If not, see https://www.gnu.org/licenses/
+*/
 
 /** Presentation pages, loaded on top of style.css and by them alone: yellow,
-    white and black bands, after the Galette posters. Every rule is scoped to
+    black and grey bands, after the Galette posters. Every rule is scoped to
     body.landing. Logical properties throughout, so that a right-to-left page
-    is mirrored with nothing more. */
+    is mirrored with nothing more. There is one scheme, a dark one, whatever the
+    visitor prefers. */
 
 // Quoted: Ruby Sass 3 has a max() of its own, which refuses to mix units.
 $landing-gutter: #{"max(5vw, 16px)"};
 $landing-ink:    $galette-dark-grey;
 
 body.landing {
-    --bg: #fff;
-    --ink: #{$landing-ink};
-    --soft: #55595c;
-    --line: #dcdcda;
-    --dark: #{$landing-ink};
-    --link: #005f85;
-    --quiet: #ededec;
+    --bg: #19191a;
+    --ink: #f3f2ef;
+    --soft: #b9bcbe;
+    --line: #3c3c3d;
+    --grey: #303032;
+    --link: #8ccbe6;
+    color-scheme: dark;
 
     background: var(--bg);
     color: var(--ink);
@@ -249,17 +40,6 @@ body.landing {
     line-height: 1.5;
     overflow-x: hidden;
     overflow-x: clip;
-
-    @media (prefers-color-scheme: dark) {
-        --bg: #19191a;
-        --ink: #f3f2ef;
-        --soft: #b9bcbe;
-        --line: #3c3c3d;
-        --dark: #303032;
-        --link: #8ccbe6;
-        --quiet: #303032;
-        color-scheme: dark;
-    }
 
     h1, h2, h3, h4, p, ul, ol {
         margin: 0;
@@ -309,8 +89,8 @@ body.landing {
             color: $landing-ink;
         }
 
-        &.dark {
-            background: var(--dark);
+        &.grey {
+            background: var(--grey);
             color: #fff;
 
             p, li {
@@ -323,7 +103,7 @@ body.landing {
         }
 
         &.yellow a,
-        &.dark a {
+        &.grey a {
             color: inherit;
         }
     }
@@ -510,7 +290,7 @@ body.landing {
         color: #fff;
     }
 
-    .band.dark .go > strong > a {
+    .band.grey .go > strong > a {
         background: $galette-orange;
         color: $landing-ink;
     }
@@ -616,7 +396,7 @@ body.landing {
         }
 
         code, pre {
-            background: var(--quiet);
+            background: var(--grey);
             color: var(--ink);
             font-size: .88em;
         }
@@ -672,13 +452,13 @@ body.landing {
         border-color: rgba(0, 0, 0, .25);
     }
 
-    .band.dark li.point,
-    .band.dark .fact {
+    .band.grey li.point,
+    .band.grey .fact {
         border-color: rgba(255, 255, 255, .25);
     }
 
-    .white .point,
-    .white .fact {
+    .black .point,
+    .black .fact {
         color: var(--soft);
 
         strong, h3 {
@@ -754,8 +534,8 @@ body.landing {
         }
     }
 
-    .band.dark .next strong,
-    .band.dark .site a {
+    .band.grey .next strong,
+    .band.grey .site a {
         color: $galette-orange;
     }
 

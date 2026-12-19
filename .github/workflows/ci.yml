@@ -204,9 +204,9 @@ jobs:
             test "$(grep -oE '<img src="/assets/images/[^"]*" alt="[^"]' "$html" | wc -l)" = "$pictures"
             grep -q '<div class="laptop"><div class="screen"><p><img src="/assets/' "$html"
             test "$(grep -c '<div class="shots"><p><img src="/assets/' "$html")" = "$((pictures - 1))"
-            # The page closes on black, so its last band never is.
+            # The page closes on grey, so its last band never is.
             # An `if` and not a `!`: bash -e ignores a failing negated command.
-            if grep '<section class="band ' "$html" | tail -n1 | grep -q 'dark'; then exit 1; fi
+            if grep '<section class="band ' "$html" | tail -n1 | grep -q 'grey'; then exit 1; fi
             grep -q 'assets/images/biscuit.svg' "$html"
             grep -q 'assets/css/landing.css' "$html"
           done
@@ -220,9 +220,9 @@ jobs:
             --config _config.yml,test/_config-bands.yml -d _site-bands
           colours() { grep -o '<section class="band [a-z]*' "$1" | sed 's/.* //' | tr '\n' ' '; }
           for page in landing-demo fr/landing-demo; do
-            test "$(colours "_site/$page.html")" = "white yellow dark white yellow white "
+            test "$(colours "_site/$page.html")" = "black yellow grey black yellow black "
             # Three marked, the others take their turn.
-            test "$(colours "_site-bands/$page.html")" = "dark white white white yellow white "
+            test "$(colours "_site-bands/$page.html")" = "grey black black black yellow black "
           done
 
       # Nine sites follow this branch with no pinned version: what is not asked for

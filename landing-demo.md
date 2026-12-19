@@ -17,7 +17,7 @@ goes into the laptop.
 
 ## Pictures change sides
 
-White, yellow, black: the colours follow one another.
+Black, yellow, grey: the colours follow one another.
 
 > **Note** — an admonition stays readable on any colour.
 
@@ -57,6 +57,6 @@ On a telephone.
 
 It sits beside the text.
 
-## The last band is never black
+## The last band is never grey
 
 The end of the page already is.

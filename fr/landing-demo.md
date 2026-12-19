@@ -17,7 +17,7 @@ l'ordinateur portable.
 
 ## Les images changent de côté
 
-Blanc, jaune, noir : les couleurs se suivent.
+Noir, jaune, gris : les couleurs se suivent.
 
 > **Note** — un encadré reste lisible sur toutes les couleurs.
 
@@ -57,6 +57,6 @@ Sur un téléphone.
 
 Il se place à côté du texte.
 
-## La dernière bande n'est jamais noire
+## La dernière bande n'est jamais grise
 
 La fin de la page l'est déjà.
