@@ -72,8 +72,9 @@ first part: the first one is always the introduction.
   </main>
   <div class="band grey closing">
     <div class="in">
+      <aside {% if site.related %}aria-labelledby="landing-related"{% else %}aria-label="Galette"{% endif %}>
       {%- if site.related %}
-      <h2>{{ t_related }}</h2>
+      <h2 id="landing-related">{{ t_related }}</h2>
       <ul class="next">
         {%- for related in site.related -%}
           {%- include plugins.html id=related -%}
@@ -85,6 +86,7 @@ first part: the first one is always the introduction.
       </ul>
       {%- endif %}
       <p class="site"><a href="{{ site.galette_url | default: 'https://galette.eu' }}">galette.eu</a> <span>{{ t_galette_tagline }}</span></p>
+      </aside>
       {% include footer.html %}
     </div>
   </div>
