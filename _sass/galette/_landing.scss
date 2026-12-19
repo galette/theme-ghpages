@@ -33,6 +33,7 @@ body.landing {
     --grey: #303032;
     --link: #8ccbe6;
     --focus: var(--ink);
+    --box: rgba(255, 255, 255, .09);
     color-scheme: dark;
 
     background: var(--bg);
@@ -92,6 +93,7 @@ body.landing {
 
         &.yellow {
             --focus: #{$landing-ink};
+            --box: rgba(255, 255, 255, .55);
             background: $galette-orange;
             color: $landing-ink;
         }
@@ -139,11 +141,6 @@ body.landing {
 
     .pair {
         align-items: start;
-
-        .fact {
-            border-top: 0;
-            padding: 0;
-        }
     }
 
     /** Header */
@@ -456,13 +453,11 @@ body.landing {
         }
     }
 
-    .band.yellow li.point,
-    .band.yellow .fact {
+    .band.yellow li.point {
         border-color: rgba(0, 0, 0, .25);
     }
 
-    .band.grey li.point,
-    .band.grey .fact {
+    .band.grey li.point {
         border-color: rgba(255, 255, 255, .25);
     }
 
@@ -482,18 +477,18 @@ body.landing {
     .facts {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0 clamp(24px, 4vw, 56px);
+        gap: 18px;
         margin-top: 34px;
     }
 
     .two .facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 clamp(22px, 3vw, 40px);
     }
 
     .fact {
-        border-top: 1px solid var(--line);
-        padding: 18px 0 24px;
+        padding: 20px 22px;
+        border-radius: 8px;
+        background: var(--box);
 
         > * + * {
             margin-top: 6px;
@@ -527,7 +522,7 @@ body.landing {
             height: 100%;
             padding: 20px 22px;
             border-radius: 8px;
-            background: rgba(255, 255, 255, .09);
+            background: var(--box);
             text-decoration: none;
 
             &:hover {
