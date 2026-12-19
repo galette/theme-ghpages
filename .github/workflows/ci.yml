@@ -235,6 +235,7 @@ jobs:
           grep -q '<a class="btn" href="https://galette.eu/download/galette-1.2.1.tar.bz2">Download 1.2.1</a>' "$html"
           grep -q '<span class="compat compat-ok">' "$html"
           if grep -q 'id="galette"' "$html"; then exit 1; fi
+          grep -q '<p class="nightly">.*<a href="https://galette.github.io/nightly/#plugin-demo">Nightly builds</a>' "$html"
 
       # Nine sites follow this branch with no pinned version: what is not asked for
       # must not show.

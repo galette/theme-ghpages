@@ -561,6 +561,11 @@ body.landing {
         color: $galette-orange;
     }
 
+    .nightly {
+        margin-bottom: 36px;
+        color: var(--soft);
+    }
+
     .site {
         display: flex;
         flex-wrap: wrap;

@@ -307,8 +307,10 @@ Take screenshots around 1400 pixels wide, in English: one picture serves every
 language. In the laptop a landscape picture reads best.
 
 The home page has a button to download the latest release, with the Galette it is
-compatible with, and no link to the nightly. Any other page has a button to the
-home page instead, as it may well be about a version that is not released yet.
+compatible with. The nightly is a line at the end of the page, for testers: it leads to
+[the page of the nightlies](https://galette.github.io/nightly/), and goes away with the
+nightly URL. Any other page has a button to the home page instead, as it may well be
+about a version that is not released yet.
 
 ### Reading layout
 

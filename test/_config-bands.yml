@@ -1,6 +1,8 @@
 # CI only, overlaid on _config.yml to build the demo with the colours of some bands
 # marked, where _config.yml leaves them all to take their turn, and its home page as
-# a presentation: no other build has one.
+# a presentation: no other build has one. The archive only names the nightly there.
 landing:
   home:
   landing-demo: [grey, black, black]
+plugin:
+  archive: galette-plugin-demo

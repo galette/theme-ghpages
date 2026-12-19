@@ -51,9 +51,9 @@ first part: the first one is always the introduction.
           <div class="go">
             {%- comment -%}
             One button for the released version, as on the home page of galette.eu:
-            the cartouche and its nightly are for the documentation. Any page but
-            the home may well be about another version, so it links to the home
-            page instead.
+            the cartouche is for the documentation, and the nightly waits at the end
+            of the page. Any page but the home may well be about another version, so
+            it links to the home page instead.
             {%- endcomment -%}
             {%- if cur_ref == 'home' -%}
               {%- include download-urls.html -%}
@@ -92,6 +92,16 @@ first part: the first one is always the introduction.
         {%- endfor %}
         <li><a href="{{ site.galette_plugins_url | default: 'https://galette.eu/site/plugins/' }}"><strong>{{ t_all_plugins }}</strong><span>{{ t_all_plugins_desc }}</span></a></li>
       </ul>
+      {%- endif %}
+      {%- comment -%}
+      For testers, well away from the button: the page of the nightlies says what
+      they are and what changed, which the archive alone does not. Its anchors are
+      the names of the archives without `galette-`, and an unknown one leads to the
+      top of the page.
+      {%- endcomment -%}
+      {%- if cur_ref == 'home' and nightly_url -%}
+        {%- capture nightly_link -%}<a href="https://galette.github.io/nightly/{% if site.plugin.archive %}#{{ site.plugin.archive | remove_first: 'galette-' }}{% endif %}">{{ t_nightly_builds }}</a>{%- endcapture %}
+      <p class="nightly">{{ t_nightly | replace: '%s', nightly_link }}</p>
       {%- endif %}
       <p class="site"><a href="{{ site.galette_url | default: 'https://galette.eu' }}">galette.eu</a> <span>{{ t_galette_tagline }}</span></p>
       </aside>

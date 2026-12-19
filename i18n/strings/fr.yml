@@ -30,6 +30,8 @@ t_img_prev: Image précédente
 t_img_next: Image suivante
 t_img_counter: Image %s de %s
 t_download: Télécharger %s
+t_nightly: Envie d’essayer la prochaine version ? %s, à ne pas utiliser en production.
+t_nightly_builds: Versions de développement
 t_plugin_site: Voir le site du plugin
 t_related: À découvrir aussi
 t_all_plugins: Tous les plugins
