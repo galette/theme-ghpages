@@ -349,6 +349,15 @@ body.landing {
         }
     }
 
+    .pair {
+        align-items: start;
+
+        .fact {
+            border-top: 0;
+            padding: 0;
+        }
+    }
+
     /** Header */
     .hero {
         padding-top: 18px;
@@ -458,6 +467,10 @@ body.landing {
         font-size: clamp(18px, 1.7vw, 20px);
         margin-top: 18px;
         max-width: 34em;
+
+        p + p {
+            margin-top: 12px;
+        }
     }
 
     .go {

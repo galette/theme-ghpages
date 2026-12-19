@@ -53,6 +53,10 @@ On a telephone.
 
 **[Get in touch](https://galette.eu/site/contact/)** or read the [element reference](demo.html).
 
+### A block alone
+
+It sits beside the text.
+
 ## The last band is never black
 
 The end of the page already is.

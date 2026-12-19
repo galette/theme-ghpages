@@ -284,7 +284,7 @@ The page stays plain Markdown:
 | first picture before the first `##` | the screen of the laptop |
 | each `##` | a band: white, yellow, black, and again |
 | a picture alone in its paragraph | beside the text of its band, on alternating sides |
-| each `###` | a block, side by side with the others of its band |
+| each `###` | a block, side by side with the others of its band, or beside the text when it is alone |
 | a list item opening in bold | a point, the bold words as its title |
 | a paragraph opening on a link in bold | a button: `**[Text](address)**` |
 

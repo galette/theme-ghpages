@@ -4,7 +4,8 @@ The page below its introduction, one band per second-level heading. Reads
 
 The colours follow one another: white, yellow, black. The page closes on a black
 band, so a last one that would be black too stays white. A picture goes beside
-the text, on alternating sides. Third-level headings make blocks, side by side.
+the text, on alternating sides. Third-level headings make blocks, side by side; one
+alone, with no picture, sits beside the text.
 
 Cut here and not marked in the page, because a page Weblate rewrites can hold no
 Liquid tag and no kramdown attribute list.
@@ -27,19 +28,21 @@ Liquid tag and no kramdown attribute list.
   met further on, since it does not see the words before it.
   {%- endcomment -%}
   {%- assign lm_text = lm_text | replace: '<li><strong>', '<li class="point"><strong>' | replace: '<p><strong><a ', '<p class="go"><strong><a ' -%}
-  {%- assign lb_blocks = lm_text | split: '<h3' %}
+  {%- assign lb_blocks = lm_text | split: '<h3' -%}
+  {%- assign lb_pair = false -%}
+  {%- if lm_media == '' and lb_blocks.size == 2 -%}{%- assign lb_pair = true -%}{%- endif %}
     <section class="band {{ lb_colour }}">
-      <div class="in{% if lm_media != '' %} two{% if lb_flip %} flip{% endif %}{% endif %}">
+      <div class="in{% if lm_media != '' %} two{% if lb_flip %} flip{% endif %}{% elsif lb_pair %} two pair{% endif %}">
         <div class="words">
           {%- for lb_block in lb_blocks -%}
             {%- if forloop.first -%}
               {{ lb_block }}
-              {%- if lb_blocks.size > 1 %}<div class="facts">{% endif -%}
+              {%- if lb_pair %}</div><div class="words">{% elsif lb_blocks.size > 1 %}<div class="facts">{% endif -%}
             {%- else -%}
               <div class="fact"><h3{{ lb_block }}</div>
             {%- endif -%}
           {%- endfor -%}
-          {%- if lb_blocks.size > 1 %}</div>{% endif %}
+          {%- if lb_blocks.size > 1 and lb_pair == false %}</div>{% endif %}
         </div>
         {%- if lm_media != '' %}
         <div class="shots">{{ lm_media }}</div>

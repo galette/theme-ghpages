@@ -53,6 +53,10 @@ Sur un téléphone.
 
 **[Restons en contact](https://galette.eu/site/contact/)** ou lisez la [liste des éléments](demo.html).
 
+### Un bloc seul
+
+Il se place à côté du texte.
+
 ## La dernière bande n'est jamais noire
 
 La fin de la page l'est déjà.
