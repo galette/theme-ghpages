@@ -209,6 +209,9 @@ jobs:
             if grep '<section class="band ' "$html" | tail -n1 | grep -q 'grey'; then exit 1; fi
             grep -q 'assets/images/biscuit.svg' "$html"
             grep -q 'assets/css/landing.css' "$html"
+            # What follows the bands is in a landmark, named after its heading.
+            grep -q '<aside aria-labelledby="landing-related">' "$html"
+            grep -q '<h2 id="landing-related">' "$html"
           done
           ids() { grep -oE '<h[1-6] id="[^"]*"' "$1"; }
           diff <(ids _site/landing-demo.html) <(ids _site/fr/landing-demo.html)
