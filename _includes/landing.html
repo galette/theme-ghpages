@@ -45,7 +45,10 @@ first part: the first one is always the introduction.
       </div>
       <div class="two">
         <div class="pitch">
-          <p class="name">{{ page.title | default: site.title | default: site.github.repository_name }}</p>
+          {%- comment -%} The logo of an official plugin, found from the name of its repository. {%- endcomment -%}
+          {%- assign own_id = site.github.repository_name | remove_first: 'plugin-' -%}
+          {%- include plugins.html id=own_id %}
+          <p class="name">{% if pl_logo %}<img src="{{ pl_logo | relative_url }}" alt="" width="84" height="84">{% endif %}{{ page.title | default: site.title | default: site.github.repository_name }}</p>
           <h1>{{ page.description | default: site.description | default: site.github.project_tagline }}</h1>
           <div class="lead">{{ lm_text }}</div>
           <div class="go">
@@ -87,10 +90,10 @@ first part: the first one is always the introduction.
         {%- for related in site.related -%}
           {%- include plugins.html id=related -%}
           {%- if pl_name %}
-        <li><a href="{{ pl_url }}"><strong>{{ pl_name }}</strong><span>{{ pl_desc }}</span></a></li>
+        <li><a href="{{ pl_url }}"><img src="{{ pl_logo | relative_url }}" alt="" width="56" height="56"><span><strong>{{ pl_name }}</strong>{{ pl_desc }}</span></a></li>
           {%- endif -%}
         {%- endfor %}
-        <li><a href="{{ site.galette_plugins_url | default: 'https://galette.eu/site/plugins/' }}"><strong>{{ t_all_plugins }}</strong><span>{{ t_all_plugins_desc }}</span></a></li>
+        <li><a href="{{ site.galette_plugins_url | default: 'https://galette.eu/site/plugins/' }}"><img src="{{ '/assets/images/biscuit.svg' | relative_url }}" alt="" width="56" height="56"><span><strong>{{ t_all_plugins }}</strong>{{ t_all_plugins_desc }}</span></a></li>
       </ul>
       {%- endif %}
       {%- comment -%}
