@@ -13,6 +13,9 @@
   <meta property="og:image" content="{{ '/assets/images/og_image.jpg' | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- if is_landing %}
+  <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+  {%- endif %}
   <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
 </head>

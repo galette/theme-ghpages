@@ -16,6 +16,10 @@ plugin:
 
 tracker_url: https://bugs.galette.eu/projects/galette
 
+# The pages shown as a presentation, and the plugins they suggest at the end.
+landing: [landing-demo]
+related: [events, maps]
+
 # No `lang` here on purpose: the theme takes it from the first path segment, and
 # a `lang` in the defaults would override that for every page — including the
 # translated ones.

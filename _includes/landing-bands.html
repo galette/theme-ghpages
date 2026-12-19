@@ -1,0 +1,50 @@
+{%- comment -%}
+The page below its introduction, one band per second-level heading. Reads
+`landing_parts`, the rendered page split on `<h2` by landing.html.
+
+The colours follow one another: white, yellow, black. The page closes on a black
+band, so a last one that would be black too stays white. A picture goes beside
+the text, on alternating sides. Third-level headings make blocks, side by side.
+
+Cut here and not marked in the page, because a page Weblate rewrites can hold no
+Liquid tag and no kramdown attribute list.
+{%- endcomment -%}
+{%- assign lb_flip = false -%}
+{%- for lb_part in landing_parts -%}
+  {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+  {%- assign lb_turn = forloop.index0 | modulo: 3 -%}
+  {%- case lb_turn -%}
+    {%- when 1 -%}{%- assign lb_colour = 'white' -%}
+    {%- when 2 -%}{%- assign lb_colour = 'yellow' -%}
+    {%- else -%}{%- assign lb_colour = 'dark' -%}
+      {%- if forloop.last -%}{%- assign lb_colour = 'white' -%}{%- endif -%}
+  {%- endcase -%}
+  {%- capture lb_html -%}<h2{{ lb_part }}{%- endcapture -%}
+  {%- include landing-media.html html=lb_html -%}
+  {%- comment -%}
+  A list item opening in bold is a point with its title, and a paragraph opening
+  on a link in bold is a row of buttons. CSS alone cannot tell them from bold text
+  met further on, since it does not see the words before it.
+  {%- endcomment -%}
+  {%- assign lm_text = lm_text | replace: '<li><strong>', '<li class="point"><strong>' | replace: '<p><strong><a ', '<p class="go"><strong><a ' -%}
+  {%- assign lb_blocks = lm_text | split: '<h3' %}
+    <section class="band {{ lb_colour }}">
+      <div class="in{% if lm_media != '' %} two{% if lb_flip %} flip{% endif %}{% endif %}">
+        <div class="words">
+          {%- for lb_block in lb_blocks -%}
+            {%- if forloop.first -%}
+              {{ lb_block }}
+              {%- if lb_blocks.size > 1 %}<div class="facts">{% endif -%}
+            {%- else -%}
+              <div class="fact"><h3{{ lb_block }}</div>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if lb_blocks.size > 1 %}</div>{% endif %}
+        </div>
+        {%- if lm_media != '' %}
+        <div class="shots">{{ lm_media }}</div>
+          {%- if lb_flip -%}{%- assign lb_flip = false -%}{%- else -%}{%- assign lb_flip = true -%}{%- endif -%}
+        {%- endif %}
+      </div>
+    </section>
+{%- endfor %}

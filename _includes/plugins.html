@@ -1,0 +1,22 @@
+{%- comment -%}
+A plugin a site can name in `related`: its name, its site and what it does, in the
+reader's language. Usage: {% include plugins.html id='events' %}
+
+`pl_name` comes out nil for a plugin that is not listed here, and the presentation
+page then skips it. The sentences are strings of the theme, so that a plugin does
+not have to describe the others, nor have them translated on its own site.
+{%- endcomment -%}
+{%- assign pl_name = nil -%}
+{%- assign pl_desc = nil -%}
+{%- case include.id -%}
+  {%- when 'activities' -%}{%- assign pl_name = 'Activities' -%}{%- assign pl_desc = t_plugin_activities -%}
+  {%- when 'auto' -%}{%- assign pl_name = 'Auto' -%}{%- assign pl_desc = t_plugin_auto -%}
+  {%- when 'events' -%}{%- assign pl_name = 'Events' -%}{%- assign pl_desc = t_plugin_events -%}
+  {%- when 'helloasso' -%}{%- assign pl_name = 'HelloAsso' -%}{%- assign pl_desc = t_plugin_helloasso -%}
+  {%- when 'legalnotices' -%}{%- assign pl_name = 'Legal Notices' -%}{%- assign pl_desc = t_plugin_legalnotices -%}
+  {%- when 'maps' -%}{%- assign pl_name = 'Maps' -%}{%- assign pl_desc = t_plugin_maps -%}
+  {%- when 'oauth2' -%}{%- assign pl_name = 'OAuth2' -%}{%- assign pl_desc = t_plugin_oauth2 -%}
+  {%- when 'objectslend' -%}{%- assign pl_name = 'ObjectsLend' -%}{%- assign pl_desc = t_plugin_objectslend -%}
+  {%- when 'stripe' -%}{%- assign pl_name = 'Stripe' -%}{%- assign pl_desc = t_plugin_stripe -%}
+{%- endcase -%}
+{%- assign pl_url = 'https://galette-plugins.github.io/plugin-' | append: include.id | append: '/' -%}

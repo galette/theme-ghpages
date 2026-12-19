@@ -41,7 +41,7 @@ jobs:
 
       - name: Check the pages the demo is expected to produce
         run: |
-          for page in index.html demo.html fr/demo.html assets/css/style.css; do
+          for page in index.html demo.html fr/demo.html landing-demo.html fr/landing-demo.html assets/css/style.css assets/css/landing.css; do
             test -s "_site/$page" || { echo "missing or empty: _site/$page"; exit 1; }
           done
 
@@ -188,6 +188,41 @@ jobs:
           test "$(ids _site/demo.html | wc -l)" -ge 5
           diff <(ids _site/demo.html) <(ids _site/fr/demo.html)
           ! grep -q 'id="titres"' _site/fr/demo.html
+
+      # A presentation page is cut by Liquid out of plain Markdown, so what can break
+      # is the cutting: one band per second-level heading, the pictures lifted out
+      # of the text, and the anchors and image paths content.html sees to.
+      - name: Check the presentation page is cut into bands
+        run: |
+          for page in landing-demo fr/landing-demo; do
+            html="_site/$page.html"
+            headings=$(grep -c '^## ' "$page.md")
+            test "$headings" -ge 4
+            test "$(grep -c '<section class="band ' "$html")" = "$headings"
+            # Every picture of the page is out of the text, the first in the laptop.
+            pictures=$(grep -c '^!\[' "$page.md")
+            test "$(grep -oE '<img src="/assets/images/[^"]*" alt="[^"]' "$html" | wc -l)" = "$pictures"
+            grep -q '<div class="laptop"><div class="screen"><p><img src="/assets/' "$html"
+            test "$(grep -c '<div class="shots"><p><img src="/assets/' "$html")" = "$((pictures - 1))"
+            # The page closes on black, so its last band never is.
+            # An `if` and not a `!`: bash -e ignores a failing negated command.
+            if grep '<section class="band ' "$html" | tail -n1 | grep -q 'dark'; then exit 1; fi
+            grep -q 'assets/images/biscuit.svg' "$html"
+            grep -q 'assets/css/landing.css' "$html"
+          done
+          ids() { grep -oE '<h[1-6] id="[^"]*"' "$1"; }
+          diff <(ids _site/landing-demo.html) <(ids _site/fr/landing-demo.html)
+          grep -q 'body.landing' _site/assets/css/landing.css
+
+      # Nine sites follow this branch with no pinned version: what is not asked for
+      # must not show.
+      - name: Check the other pages keep the documentation layout
+        run: |
+          for page in index.html demo.html fr/demo.html; do
+            if grep -q 'landing.css\|class="landing"\|class="band' "_site/$page"; then exit 1; fi
+            grep -q '<main class="wrapper">' "_site/$page"
+          done
+          if grep -q 'landing' _site/assets/css/style.css; then exit 1; fi
 
       - name: Check right-to-left support is wired
         run: grep -q 'bg-rtl.png' _site/assets/css/style.css

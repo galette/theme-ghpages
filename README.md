@@ -54,6 +54,9 @@ break the moment it went private.
 | `galette_url` | no | Overrides the logo target |
 | `galette_doc_url` | no | Overrides the “Galette documentation” menu entry |
 | `galette_contact_url` | no | Overrides the “Get in touch” target |
+| `landing` | no | Pages shown as a [presentation](#presentation-pages) instead of as documentation |
+| `related` | no | Plugins suggested at the end of a presentation page |
+| `galette_plugins_url` | no | Overrides the “All plugins” target, at the end of a presentation page |
 
 ### The download cartouche
 
@@ -257,6 +260,43 @@ the sequence of heading levels (a translation not yet rebased on a changed page)
 the page keeps its own ids rather than get wrong ones. Do not write `{#id}` on a
 heading: Weblate would hand it to translators.
 
+### Presentation pages
+
+A page can be shown as a presentation, in yellow, white and black bands, rather
+than as documentation. [The demo](https://galette.github.io/theme-ghpages/landing-demo.html)
+is one. A site asks for it in `_config.yml`:
+
+```yaml
+landing: [home]                 # the home page; any other by its file name
+related: [events, maps]         # ids are listed in _includes/plugins.html
+```
+
+Without `landing`, nothing changes. It goes in the configuration and not in the
+page, whose front matter is offered to translators.
+
+The page stays plain Markdown:
+
+| In the page | On the screen |
+| --- | --- |
+| `title` | the name of the plugin, above the title |
+| `description` | the title itself, so make it a sentence that says what the plugin is for |
+| text before the first `##` | the introduction, under the title |
+| first picture before the first `##` | the screen of the laptop |
+| each `##` | a band: white, yellow, black, and again |
+| a picture alone in its paragraph | beside the text of its band, on alternating sides |
+| each `###` | a block, side by side with the others of its band |
+| a list item opening in bold | a point, the bold words as its title |
+| a paragraph opening on a link in bold | a button: `**[Text](address)**` |
+
+The last band is white when its turn would be black, since the end of the page is
+black already.
+
+Take screenshots around 1400 pixels wide, in English: one picture serves every
+language. In the laptop a landscape picture reads best.
+
+The home page carries the download cartouche. Any other page has a button to the
+home page instead, as it may well be about a version that is not released yet.
+
 ### Wide content
 
 Wrap wide tables in `<div class="table-wrapper" markdown="1"> … </div>` so they
@@ -334,16 +374,19 @@ it under `/tmp/jekyll-remote-theme-*`. A theme change is therefore invisible to 
 consuming site until it is pushed here — which is the usual reason a site looks
 like it ignored an edit.
 
-To try a site against an unpushed theme, drop `remote_theme` from its config and
-link the four directories a theme shares:
+To try a site against an unpushed theme, drop `remote_theme` from a copy of its
+configuration and copy the four directories a theme shares:
 
 ```bash
-ln -s /path/to/theme-ghpages/{_layouts,_includes,_sass,assets} .
-bundle exec jekyll build --config _config.yml,_config.notheme.yml
+cp -r /path/to/theme-ghpages/{_layouts,_includes,_sass,assets} .
+bundle exec jekyll build --config _config.notheme.yml
 ```
 
-Remove the symlinks before committing — a local `_layouts/default.html` shadows
-the theme's, which is exactly what makes this work and also what would silently
+Copies and not symbolic links: the `github-pages` gem builds in safe mode, which
+refuses an include reached through a link.
+
+Remove them before committing — a local `_layouts/default.html` shadows the
+theme's, which is exactly what makes this work and also what would silently
 freeze the site on an old layout if left behind.
 
 ### Languages
@@ -398,3 +441,6 @@ Site contents: **CC BY-SA 4.0** (see `LICENSE.contents`), which is what the
 footer states.
 
 PT Sans is under the SIL Open Font License, see `assets/fonts/OFL.txt`.
+
+The biscuit of the presentation pages, `assets/images/biscuit.svg`, is Galette's
+logo, **GPL-3.0**.
