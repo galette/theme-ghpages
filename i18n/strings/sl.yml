@@ -27,3 +27,29 @@ t_img_prev: Prejšnja slika
 t_img_next: Naslednja slika
 t_img_counter: Slika %s od %s
 t_adm_todo: Todo
+t_download: Prenesi %s
+t_nightly: Želite preizkusiti naslednjo različico? %s – ni namenjena za 
+  produkcijsko uporabo.
+t_nightly_builds: Različice »nightly« (dnevne gradnje)
+t_plugin_site: Oglejte si spletno mesto vtičnika
+t_related: Morda vam bo všeč tudi
+t_all_plugins: Vsi vtičniki
+t_all_plugins_desc: Vse, kar lahko dodate v Galette.
+t_galette_tagline: Galette, brezplačno orodje za upravljanje članstva v društvih
+t_plugin_activities: Upravljajte dejavnosti svojega društva in spremljajte 
+  udeležence.
+t_plugin_auto: Vodite evidenco vozil avtomobilskega kluba in njihovih lastnikov.
+t_plugin_events: Organizirajte dogodke in upravljajte prijave članov.
+t_plugin_helloasso: Prejemajte članarine in donacije prek spleta s storitvijo 
+  HelloAsso.
+t_plugin_legalnotices: Objavite pravna obvestila in politiko zasebnosti.
+t_plugin_maps: Prikažite člane na zemljevidu.
+t_plugin_oauth2: Omogočite članom prijavo na druga spletna mesta z njihovim 
+  računom Galette.
+t_plugin_objectslend: Posojajte ali oddajajte opremo svojega društva.
+t_plugin_stripe: Prejemajte članarine in donacije prek spleta s storitvijo 
+  Stripe.
+t_skip: Preskoči na vsebino
+t_toc: Na tej strani
+t_theme_dark: Temna tema
+t_theme_light: Svetla tema
