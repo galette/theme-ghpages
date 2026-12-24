@@ -1,6 +1,6 @@
 {%- comment -%}
-A plugin a site can name in `related`: its name, its site, its logo and what it does, in the
-reader's language. Usage: {% include plugins.html id='events' %}
+A plugin a site can name in `related`: its name, its site, its logo, its favicon and what it
+does, in the reader's language. Usage: {% include plugins.html id='events' %}
 
 `pl_name` comes out nil for a plugin that is not listed here, and the presentation
 page then skips it. The sentences are strings of the theme, so that a plugin does
@@ -21,4 +21,9 @@ not have to describe the others, nor have them translated on its own site.
 {%- endcase -%}
 {%- assign pl_url = 'https://galette-plugins.github.io/plugin-' | append: include.id | append: '/' -%}
 {%- assign pl_logo = nil -%}
-{%- if pl_name -%}{%- assign pl_logo = '/assets/images/plugins/' | append: include.id | append: '.svg' -%}{%- endif -%}
+{%- assign pl_favicon = nil -%}
+{%- if pl_name -%}
+  {%- assign pl_logo = '/assets/images/plugins/' | append: include.id | append: '.svg' -%}
+  {%- comment -%} without its extension: there is an SVG file and a PNG one {%- endcomment -%}
+  {%- assign pl_favicon = '/assets/images/favicons/' | append: include.id -%}
+{%- endif -%}

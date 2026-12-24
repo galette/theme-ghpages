@@ -25,5 +25,16 @@
   <link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
   {%- endif %}
   <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  {%- comment -%}
+  The favicon of an official plugin, found from the name of its repository as its
+  logo is; the biscuit for any other site. PNG files are for browsers without SVG.
+  {%- endcomment -%}
+  {%- assign own_id = site.github.repository_name | remove_first: 'plugin-' -%}
+  {%- include plugins.html id=own_id -%}
+  {%- if pl_favicon %}
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ pl_favicon | append: '.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ pl_favicon | append: '.svg' | relative_url }}">
+  {%- else %}
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  {%- endif %}
 </head>

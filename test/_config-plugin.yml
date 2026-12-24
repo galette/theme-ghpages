@@ -1,0 +1,4 @@
+# CI only, overlaid on _config.yml to build the demo as if it was the site of an
+# official plugin: the theme finds its logo and its favicon from the name of the
+# repository, and shows the biscuit on any other site, as on the demo itself.
+repository: galette-plugins/plugin-events

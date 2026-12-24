@@ -479,6 +479,7 @@ footer states.
 PT Sans is under the SIL Open Font License, see `assets/fonts/OFL.txt`.
 
 The biscuit of the presentation pages, `assets/images/biscuit.svg`, is Galette's
-logo, **GPL-3.0**. So are the logos of the plugins, in `assets/images/plugins/`:
+logo, **GPL-3.0**. So are the logos of the plugins, in `assets/images/plugins/`,
+and their favicons, in `assets/images/favicons/`:
 those of HelloAsso and Stripe are original drawings, not the logos of those
 companies.
