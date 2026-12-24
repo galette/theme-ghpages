@@ -110,6 +110,21 @@ jobs:
           grep -q ">Compatible Galette ${min}</span>" _site-nodata/index.html
           ! grep -q 'compat-ok\|compat-stale' _site-nodata/index.html
 
+      - name: Check an official plugin gets its own favicon
+        run: |
+          grep -q 'rel="icon" type="image/png" href="[^"]*/assets/images/favicon.png"' _site/index.html
+          if grep -q 'images/favicons/' _site/index.html; then exit 1; fi
+          bundle exec jekyll build --trace \
+            --config _config.yml,test/_config-plugin.yml -d _site-plugin
+          grep -q 'rel="icon" type="image/svg+xml"[^>]*/favicons/events.svg"' _site-plugin/index.html
+          grep -q 'rel="icon" type="image/png"[^>]*/favicons/events.png"' _site-plugin/index.html
+          # Every plugin the theme knows has both files: a missing one is a 404 on
+          # the tab of its site, that nothing else shows.
+          for id in $(sed -nE "s/.*when '([a-z0-9]+)'.*/\1/p" _includes/plugins.html); do
+            test -s "_site/assets/images/favicons/$id.svg"
+            test -s "_site/assets/images/favicons/$id.png"
+          done
+
       # The classifier itself runs in the browser, so what CI can check is that
       # the page carries the word lists and the styles they key on — and that no
       # `:has()` rule crept back in to draw the box, since `:first-child` counts
