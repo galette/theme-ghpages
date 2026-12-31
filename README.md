@@ -482,4 +482,6 @@ The biscuit of the presentation pages, `assets/images/biscuit.svg`, is Galette's
 logo, **GPL-3.0**. So are the logos of the plugins, in `assets/images/plugins/`,
 and their favicons, in `assets/images/favicons/`:
 those of HelloAsso and Stripe are original drawings, not the logos of those
-companies.
+companies. Logos and favicons are copied from
+[galette/icons](https://github.com/galette/icons), and never changed here: they
+are listed in `.galette-icons.json`, and copied with its `bin/galette-icons sync`.
