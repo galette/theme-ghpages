@@ -18,4 +18,4 @@ jobs:
 
       # Same version as in .galette-icons.json
       - name: Compare drawings with galette/icons
-        uses: galette/icons@1.2.0
+        uses: galette/icons@1.3.0
