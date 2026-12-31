@@ -1,0 +1,23 @@
+{
+    "version": "1.2.0",
+    "icons": {
+        "assets/images/favicons/activities.svg": "small/activities",
+        "assets/images/favicons/auto.svg": "small/auto",
+        "assets/images/favicons/events.svg": "small/events",
+        "assets/images/favicons/helloasso.svg": "small/helloasso",
+        "assets/images/favicons/legalnotices.svg": "small/legalnotices",
+        "assets/images/favicons/maps.svg": "small/maps",
+        "assets/images/favicons/oauth2.svg": "small/oauth2",
+        "assets/images/favicons/objectslend.svg": "small/objectslend",
+        "assets/images/favicons/stripe.svg": "small/stripe",
+        "assets/images/plugins/activities.svg": "plugins/activities",
+        "assets/images/plugins/auto.svg": "plugins/auto",
+        "assets/images/plugins/events.svg": "plugins/events",
+        "assets/images/plugins/helloasso.svg": "plugins/helloasso",
+        "assets/images/plugins/legalnotices.svg": "plugins/legalnotices",
+        "assets/images/plugins/maps.svg": "plugins/maps",
+        "assets/images/plugins/oauth2.svg": "plugins/oauth2",
+        "assets/images/plugins/objectslend.svg": "plugins/objectslend",
+        "assets/images/plugins/stripe.svg": "plugins/stripe"
+    }
+}
